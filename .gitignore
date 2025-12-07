@@ -1,0 +1,31 @@
+# Gradle
+.gradle/
+build/
+**/.gradle/
+**/.gradle_home/
+**/build/
+
+# Node modules
+node_modules/
+npm-debug.log
+yarn-error.log
+
+# React Native
+android/app/build/
+android/app/src/main/assets/index.android.bundle
+ios/Pods/
+ios/build/
+
+# IDEs
+.idea/
+.vscode/
+*.swp
+*.iml
+
+# OS
+.DS_Store
+Thumbs.db
+
+# ESP32
+esp32-firmware/.pio/
+esp32-firmware/.vscode/
