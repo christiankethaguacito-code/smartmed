@@ -13,33 +13,30 @@ import LinearGradient from 'react-native-linear-gradient';
 import DeviceService from '../services/DeviceService';
 import {useFocusEffect} from '@react-navigation/native';
 import {showToast} from '../components/Toast';
+import {useApp} from '../context/AppContext';
 
 const HomeScreen = ({navigation}: any) => {
-  const [deviceStatus, setDeviceStatus] = useState<any>(null);
-  const [batteryStatus, setBatteryStatus] = useState<any>(null);
-  const [loading, setLoading] = useState(false);
-  const [connected, setConnected] = useState(false);
+  const {deviceState, refreshDevice, startLiveUpdates, stopLiveUpdates} = useApp();
+  const {deviceStatus, batteryStatus, connected, loading} = deviceState;
   const [lastUpdate, setLastUpdate] = useState<Date | null>(null);
   const pulseAnim = new Animated.Value(1);
 
   useEffect(() => {
-    checkConnection();
     startPulseAnimation();
   }, []);
 
   useFocusEffect(
     React.useCallback(() => {
-      checkConnection();
+      startLiveUpdates();
+      return () => stopLiveUpdates();
     }, [])
   );
 
   useEffect(() => {
-    if (!connected) return;
-    const interval = setInterval(() => {
-      fetchStatus();
-    }, 5000);
-    return () => clearInterval(interval);
-  }, [connected]);
+    if (deviceStatus) {
+      setLastUpdate(new Date());
+    }
+  }, [deviceStatus]);
 
   const startPulseAnimation = () => {
     Animated.loop(
@@ -58,45 +55,15 @@ const HomeScreen = ({navigation}: any) => {
     ).start();
   };
 
-  const checkConnection = async () => {
-    const isConnected = DeviceService.isConnected();
-    console.log('[HomeScreen] Connection status:', isConnected);
-    setConnected(isConnected);
-    if (isConnected) {
-      fetchStatus();
-    } else {
-      setDeviceStatus(null);
-      setBatteryStatus(null);
-      setLastUpdate(null);
-    }
-  };
-
-  const fetchStatus = async () => {
-    if (!connected) return;
-    
-    setLoading(true);
-    try {
-      const status = await DeviceService.getStatus();
-      setDeviceStatus(status);
-      setLastUpdate(new Date());
-
-      if (DeviceService.getConnectionType() === 'wifi') {
-        const battery = await DeviceService.getBatteryStatus();
-        setBatteryStatus(battery);
-      }
-    } catch (error) {
-      console.error('Error fetching status:', error);
-      showToast.error('Failed to fetch device status');
-    } finally {
-      setLoading(false);
-    }
+  const onRefresh = async () => {
+    await refreshDevice(true);
   };
 
   const handleManualDispense = async () => {
     try {
       await DeviceService.manualDispense();
       showToast.success('Manual dispensing started');
-      setTimeout(fetchStatus, 1000);
+      setTimeout(() => refreshDevice(true), 1000);
     } catch (error) {
       showToast.error('Failed to dispense medication');
     }
@@ -140,7 +107,7 @@ const HomeScreen = ({navigation}: any) => {
     <ScrollView
       style={styles.container}
       refreshControl={
-        <RefreshControl refreshing={loading} onRefresh={fetchStatus} />
+        <RefreshControl refreshing={loading} onRefresh={onRefresh} />
       }>
       {/* Compact Header */}
       <LinearGradient

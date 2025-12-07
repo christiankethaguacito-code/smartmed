@@ -192,10 +192,12 @@ class HTTPService {
     }
   }
 
-  async getStatus() {
+  async getStatus(forceRefresh: boolean = false) {
     const cacheKey = this.getCacheKey('status');
-    const cached = this.getCachedData(cacheKey);
-    if (cached) return cached;
+    if (!forceRefresh) {
+      const cached = this.getCachedData(cacheKey);
+      if (cached) return cached;
+    }
 
     const response = await this.axiosInstance.get(API_CONFIG.ENDPOINTS.STATUS);
     this.setCachedData(cacheKey, response.data);

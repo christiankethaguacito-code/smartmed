@@ -209,13 +209,13 @@ class DeviceService {
     }
   }
 
-  async getStatus() {
+  async getStatus(forceRefresh: boolean = false) {
     if (this.useMock()) {
       return await MockDeviceService.getStatus();
     }
     
     if (this.wifiConnected) {
-      return await HTTPService.getStatus();
+      return await HTTPService.getStatus(forceRefresh);
     } else if (this.bleConnected) {
       return await BLEService.getStatus();
     }

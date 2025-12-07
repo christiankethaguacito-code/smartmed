@@ -13,11 +13,13 @@ interface DeviceState {
 
 interface AppContextType {
   deviceState: DeviceState;
-  refreshDevice: () => Promise<void>;
+  refreshDevice: (force?: boolean) => Promise<void>;
   refreshSchedules: () => Promise<void>;
   updateSchedule: (schedule: any) => Promise<void>;
   deleteSchedule: (id: number) => Promise<void>;
   setLoading: (loading: boolean) => void;
+  startLiveUpdates: () => void;
+  stopLiveUpdates: () => void;
 }
 
 const AppContext = createContext<AppContextType | undefined>(undefined);
@@ -32,17 +34,31 @@ export const AppProvider: React.FC<{children: ReactNode}> = ({children}) => {
     loading: false,
   });
 
+  const [liveUpdateCount, setLiveUpdateCount] = useState(0);
+
   useEffect(() => {
     initializeDevice();
-    const interval = setInterval(checkConnection, 5000);
-    return () => clearInterval(interval);
   }, []);
 
+  useEffect(() => {
+    const isLive = liveUpdateCount > 0;
+    const intervalTime = isLive ? 1000 : 5000;
+    
+    const interval = setInterval(() => {
+      checkConnection(isLive);
+    }, intervalTime);
+
+    return () => clearInterval(interval);
+  }, [liveUpdateCount]);
+
+  const startLiveUpdates = () => setLiveUpdateCount(prev => prev + 1);
+  const stopLiveUpdates = () => setLiveUpdateCount(prev => Math.max(0, prev - 1));
+
   const initializeDevice = async () => {
-    await checkConnection();
+    await checkConnection(false);
   };
 
-  const checkConnection = async () => {
+  const checkConnection = async (forceRefresh: boolean = false) => {
     const isConnected = DeviceService.isConnected();
     const connectionType = DeviceService.getConnectionType();
     
@@ -53,29 +69,42 @@ export const AppProvider: React.FC<{children: ReactNode}> = ({children}) => {
     }));
 
     if (isConnected) {
-      await refreshDevice();
+      await refreshDevice(forceRefresh);
     }
   };
 
-  const refreshDevice = async () => {
-    setDeviceState(prev => ({...prev, loading: true}));
+  const refreshDevice = async (forceRefresh: boolean = false) => {
+    if (!forceRefresh && !liveUpdateCount) {
+        setDeviceState(prev => ({...prev, loading: true}));
+    }
     
     try {
-      const [status, battery, schedules] = await Promise.allSettled([
-        DeviceService.getStatus(),
+      const promises: Promise<any>[] = [
+        DeviceService.getStatus(forceRefresh),
         DeviceService.getBatteryStatus(),
-        DeviceService.getSchedules(),
-      ]);
+      ];
+
+      if (deviceState.schedules.length === 0 || !liveUpdateCount) {
+          promises.push(DeviceService.getSchedules());
+      }
+
+      const results = await Promise.allSettled(promises);
+      
+      const statusResult = results[0];
+      const batteryResult = results[1];
+      const schedulesResult = results[2];
 
       setDeviceState(prev => ({
         ...prev,
-        deviceStatus: status.status === 'fulfilled' ? status.value : null,
-        batteryStatus: battery.status === 'fulfilled' ? battery.value : null,
-        schedules: schedules.status === 'fulfilled' ? schedules.value : [],
+        deviceStatus: statusResult.status === 'fulfilled' ? statusResult.value : prev.deviceStatus,
+        batteryStatus: batteryResult.status === 'fulfilled' ? batteryResult.value : prev.batteryStatus,
+        schedules: (schedulesResult && schedulesResult.status === 'fulfilled') ? schedulesResult.value : prev.schedules,
         loading: false,
       }));
     } catch (error) {
-      LoggerService.error('Failed to refresh device', error);
+      if (!liveUpdateCount) {
+        LoggerService.error('Failed to refresh device', error);
+      }
       setDeviceState(prev => ({...prev, loading: false}));
     }
   };
@@ -123,6 +152,8 @@ export const AppProvider: React.FC<{children: ReactNode}> = ({children}) => {
         updateSchedule,
         deleteSchedule,
         setLoading,
+        startLiveUpdates,
+        stopLiveUpdates,
       }}>
       {children}
     </AppContext.Provider>
