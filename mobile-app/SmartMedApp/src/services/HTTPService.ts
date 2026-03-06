@@ -17,8 +17,11 @@ class HTTPService {
   private readonly RETRY_DELAY = API_CONFIG.RETRY_DELAY || 1500;
   private currentDeviceIP: string = API_CONFIG.DEVICE_IP;
   private keepAliveTimer: NodeJS.Timeout | null = null;
+  private timeSyncTimer: NodeJS.Timeout | null = null;
   private connectionHealthy: boolean = false;
   private lastSuccessfulPing: number = 0;
+  private lastTimeSync: number = 0;
+  private readonly TIME_SYNC_INTERVAL = 30000; // Sync time every 30 seconds
 
   constructor() {
     this.axiosInstance = axios.create({
@@ -42,7 +45,13 @@ class HTTPService {
       response => response,
       async (error: AxiosError) => {
         const config: any = error.config;
-        if (!config || !config.retry) {
+        
+        // Safety: if config is missing, reject immediately (prevents crash)
+        if (!config) {
+          return Promise.reject(error);
+        }
+        
+        if (!config.retry) {
           config.retry = 0;
         }
 
@@ -183,12 +192,53 @@ class HTTPService {
       this.connected = response.status === 200;
       if (this.connected) {
         LoggerService.success('HTTP connection established');
+        // Sync time with ESP32 when connected
+        await this.syncTime();
+        // Start periodic time sync
+        this.startPeriodicTimeSync();
       }
       return this.connected;
     } catch (error) {
       this.connected = false;
+      this.stopPeriodicTimeSync();
       LoggerService.error('HTTP connection failed', {error: error instanceof Error ? error.message : error});
       return false;
+    }
+  }
+
+  private startPeriodicTimeSync(): void {
+    // Stop existing timer if any
+    this.stopPeriodicTimeSync();
+    
+    // Start new periodic sync every 30 seconds
+    this.timeSyncTimer = setInterval(async () => {
+      if (this.connected) {
+        await this.syncTime();
+      }
+    }, this.TIME_SYNC_INTERVAL);
+    
+    LoggerService.info('Periodic time sync started (every 30s)');
+  }
+
+  private stopPeriodicTimeSync(): void {
+    if (this.timeSyncTimer) {
+      clearInterval(this.timeSyncTimer);
+      this.timeSyncTimer = null;
+    }
+  }
+
+  async syncTime(): Promise<void> {
+    try {
+      const now = new Date();
+      this.lastTimeSync = Date.now();
+      await this.axiosInstance.post('/api/time', {
+        hour: now.getHours(),
+        minute: now.getMinutes(),
+        second: now.getSeconds(),
+      });
+      LoggerService.info('Time synced with device', {time: `${now.getHours()}:${now.getMinutes()}:${now.getSeconds()}`});
+    } catch (error) {
+      LoggerService.warning('Failed to sync time', {error: error instanceof Error ? error.message : error});
     }
   }
 
@@ -234,12 +284,16 @@ class HTTPService {
     minute: number;
     interval: number;
     name: string;
+    slot?: number;
   }) {
     try {
-      LoggerService.info('Adding new schedule', {medication: schedule.name});
+      LoggerService.info('Adding new schedule', {medication: schedule.name, slot: schedule.slot || 1});
       const response = await this.axiosInstance.post(
         API_CONFIG.ENDPOINTS.SCHEDULES,
-        schedule,
+        {
+          ...schedule,
+          slot: schedule.slot || 1,
+        },
       );
       // Invalidate schedules cache
       this.cache.delete(this.getCacheKey('schedules'));
@@ -259,9 +313,10 @@ class HTTPService {
     return response.data;
   }
 
-  async manualDispense() {
+  async manualDispense(slot: number = 1) {
     const response = await this.axiosInstance.post(
       API_CONFIG.ENDPOINTS.DISPENSE,
+      {slot},
     );
     this.cache.delete(this.getCacheKey('status'));
     return response.data;
@@ -329,8 +384,89 @@ class HTTPService {
     return response.data;
   }
 
+  // Alarm settings
+  async getAlarmSettings() {
+    const response = await this.axiosInstance.get('/api/alarm/settings');
+    return response.data;
+  }
+
+  async setAlarmSettings(settings: {duration?: number; pattern?: number}) {
+    const response = await this.axiosInstance.post('/api/alarm/settings', settings);
+    return response.data;
+  }
+
+  async testAlarm(duration?: number, pattern?: number) {
+    const params = new URLSearchParams();
+    if (duration !== undefined) params.append('duration', duration.toString());
+    if (pattern !== undefined) params.append('pattern', pattern.toString());
+    const queryString = params.toString();
+    const url = queryString ? `/api/alarm/test?${queryString}` : '/api/alarm/test';
+    const response = await this.axiosInstance.get(url);
+    return response.data;
+  }
+
   isConnected(): boolean {
     return this.connected;
+  }
+
+  // Servo calibration
+  async getCalibration() {
+    // Use a longer timeout for calibration reads (may follow a save)
+    const response = await this.axiosInstance.get('/api/calibration', {
+      timeout: 10000,
+    });
+    return response.data;
+  }
+
+  // TOF Sensor re-init
+  async reinitSensor() {
+    const response = await this.axiosInstance.get('/api/sensor/reinit');
+    return response.data;
+  }
+
+  // TOF Sensor calibration (buzzer stop range + drawer closed range)
+  async getTofCalibration() {
+    const response = await this.axiosInstance.get('/api/tof/calibration', {
+      timeout: 10000,
+    });
+    return response.data;
+  }
+
+  async setTofCalibration(settings: {
+    buzzerStopMin?: number;
+    buzzerStopMax?: number;
+    drawerClosedMin?: number;
+    drawerClosedMax?: number;
+  }) {
+    const response = await this.axiosInstance.post('/api/tof/calibration', settings, {
+      timeout: 15000,
+    });
+    return response.data;
+  }
+
+  async getTofReading() {
+    const response = await this.axiosInstance.get('/api/tof/reading', {
+      timeout: 5000,
+    });
+    return response.data;
+  }
+
+  async setCalibration(settings: any) {
+    // Use a longer timeout for calibration saves (ESP32 flash writes are slow)
+    const response = await this.axiosInstance.post('/api/calibration', settings, {
+      timeout: 15000,
+    });
+    return response.data;
+  }
+
+  async testRotate(params: {slot: number; homeAngle?: number; dispenseAngle?: number; holdTime?: number; moveDelay?: number}) {
+    const response = await this.axiosInstance.post('/api/calibration/test', params);
+    return response.data;
+  }
+
+  async nudgeServo(params: {slot: number; angle: number; holdMs?: number}) {
+    const response = await this.axiosInstance.post('/api/calibration/nudge', params);
+    return response.data;
   }
 
   clearCache(): void {

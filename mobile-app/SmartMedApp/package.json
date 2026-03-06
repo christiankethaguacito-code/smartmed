@@ -12,10 +12,12 @@
   "dependencies": {
     "@react-native-async-storage/async-storage": "^1.18.2",
     "@react-native-community/netinfo": "^11.4.1",
+    "@react-native-community/slider": "^5.1.1",
     "@react-navigation/bottom-tabs": "^6.5.11",
     "@react-navigation/native": "^6.1.9",
     "@react-navigation/stack": "^6.3.20",
     "axios": "^1.6.2",
+    "buffer": "^6.0.3",
     "react": "18.2.0",
     "react-native": "0.72.6",
     "react-native-ble-plx": "^2.0.3",
@@ -46,6 +48,7 @@
     "metro-react-native-babel-preset": "0.76.9",
     "prettier": "^3.1.0",
     "react-test-renderer": "18.2.0",
+    "sharp": "^0.34.5",
     "typescript": "5.0.4"
   },
   "engines": {

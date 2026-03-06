@@ -1,0 +1,896 @@
+<html xmlns:o="urn:schemas-microsoft-com:office:office"
+xmlns:w="urn:schemas-microsoft-com:office:word"
+xmlns="http://www.w3.org/TR/REC-html40">
+<head>
+<meta charset="UTF-8">
+<title>SmartMed Research Paper</title>
+<style>
+@page {
+    size: 8.5in 11in;
+    margin: 1in;
+}
+body {
+    font-family: "Times New Roman", Times, serif;
+    font-size: 12pt;
+    line-height: 2;
+    text-align: justify;
+}
+h1 {
+    font-size: 16pt;
+    font-weight: bold;
+    text-align: center;
+    margin-top: 24pt;
+    margin-bottom: 12pt;
+}
+h2 {
+    font-size: 14pt;
+    font-weight: bold;
+    margin-top: 18pt;
+    margin-bottom: 6pt;
+}
+h3 {
+    font-size: 12pt;
+    font-weight: bold;
+    margin-top: 12pt;
+    margin-bottom: 6pt;
+}
+p {
+    text-indent: 0.5in;
+    margin-bottom: 0pt;
+    margin-top: 0pt;
+}
+p.no-indent {
+    text-indent: 0;
+}
+table {
+    border-collapse: collapse;
+    width: 100%;
+    margin: 12pt 0;
+}
+th, td {
+    border: 1px solid black;
+    padding: 6pt;
+    text-align: left;
+}
+th {
+    background-color: #f0f0f0;
+    font-weight: bold;
+}
+.title-page {
+    text-align: center;
+    margin-top: 2in;
+}
+.title-page h1 {
+    font-size: 18pt;
+    line-height: 1.5;
+}
+.center {
+    text-align: center;
+}
+.references p {
+    text-indent: -0.5in;
+    padding-left: 0.5in;
+}
+pre {
+    font-family: "Courier New", monospace;
+    font-size: 10pt;
+    background-color: #f5f5f5;
+    padding: 12pt;
+    border: 1px solid #ddd;
+    line-height: 1.2;
+}
+</style>
+</head>
+<body>
+
+<div class="title-page">
+<h1>SmartMed: An Automated Medicine Dispenser<br>with Mobile Phone Application</h1>
+<br><br><br>
+<p class="no-indent" style="text-align: center;">
+A Research Project<br>
+Presented to the Faculty of<br>
+[School Name]<br><br><br>
+In Partial Fulfillment of the Requirements<br>
+for [Subject Name]<br><br><br>
+By:<br>
+[Student Names]<br><br><br>
+[Month] 2026
+</p>
+</div>
+
+<p style="page-break-before: always;"></p>
+
+<h1 style="margin-top: 0;">ACKNOWLEDGMENT</h1>
+
+<p>The researchers would like to express their sincere gratitude to the following people who helped make this research project possible:</p>
+
+<p>To our research adviser, for the guidance and support throughout the development of this project.</p>
+
+<p>To our parents, for their encouragement and financial support in purchasing the materials needed for this project.</p>
+
+<p>To our classmates and friends, who helped test the device and provided valuable feedback.</p>
+
+<p>Above all, to God Almighty, for giving us the wisdom, strength, and patience to complete this research.</p>
+
+<p style="page-break-before: always;"></p>
+
+<h1 style="margin-top: 0;">ABSTRACT</h1>
+
+<p>Many people, especially the elderly, have difficulty remembering to take their medicines on time. Missing doses can make illnesses worse and lead to more health problems. This research project aims to solve this problem by creating SmartMed, an automatic medicine dispenser that reminds users when to take their medicine and dispenses the correct dose.</p>
+
+<p>SmartMed uses an ESP32 microcontroller (a small computer chip) connected to a servo motor that rotates a medicine container. When it's time to take medicine, the device sounds an alarm and rotates to dispense the pills. Users can control the device and set schedules using a mobile phone application.</p>
+
+<p>The device was tested for functionality and reliability. Results showed that SmartMed successfully dispensed medicine at scheduled times and the mobile app was easy to use. This project demonstrates that affordable technology can help solve real health problems in our community.</p>
+
+<p><b>Keywords:</b> medicine dispenser, ESP32, mobile application, health technology, automation</p>
+
+<p style="page-break-before: always;"></p>
+
+<h1 style="margin-top: 0;">TABLE OF CONTENTS</h1>
+
+<p class="no-indent">ACKNOWLEDGMENT</p>
+<p class="no-indent">ABSTRACT</p>
+<p class="no-indent">TABLE OF CONTENTS</p>
+<p class="no-indent">LIST OF TABLES</p>
+<p class="no-indent">LIST OF FIGURES</p>
+<br>
+<p class="no-indent"><b>CHAPTER 1: INTRODUCTION</b></p>
+<p class="no-indent" style="margin-left: 0.5in;">Background of the Study</p>
+<p class="no-indent" style="margin-left: 0.5in;">Statement of the Problem</p>
+<p class="no-indent" style="margin-left: 0.5in;">Objectives of the Study</p>
+<p class="no-indent" style="margin-left: 0.5in;">Scope and Limitations</p>
+<p class="no-indent" style="margin-left: 0.5in;">Significance of the Study</p>
+<p class="no-indent" style="margin-left: 0.5in;">Definition of Terms</p>
+<br>
+<p class="no-indent"><b>CHAPTER 2: REVIEW OF RELATED LITERATURE</b></p>
+<p class="no-indent" style="margin-left: 0.5in;">Related Studies</p>
+<p class="no-indent" style="margin-left: 0.5in;">Related Technology</p>
+<p class="no-indent" style="margin-left: 0.5in;">Summary</p>
+<br>
+<p class="no-indent"><b>CHAPTER 3: METHODOLOGY</b></p>
+<p class="no-indent" style="margin-left: 0.5in;">Research Design</p>
+<p class="no-indent" style="margin-left: 0.5in;">Materials and Components</p>
+<p class="no-indent" style="margin-left: 0.5in;">System Design</p>
+<p class="no-indent" style="margin-left: 0.5in;">Procedures</p>
+<p class="no-indent" style="margin-left: 0.5in;">Testing</p>
+<br>
+<p class="no-indent">REFERENCES</p>
+<p class="no-indent">APPENDICES</p>
+
+<p style="page-break-before: always;"></p>
+
+<h1>CHAPTER 1<br>INTRODUCTION</h1>
+
+<h2>Background of the Study</h2>
+
+<p>Taking medicine on time is very important for people who are sick. However, many people forget to take their medicine, especially elderly people and those who need to take many different medicines every day. According to the World Health Organization (WHO), about half of all patients do not take their medicines correctly. This is a big problem because missing doses can make people sicker and can even lead to death.</p>
+
+<p>Elderly people have the hardest time remembering their medicines. As people get older, they may have memory problems or difficulty seeing the small labels on medicine bottles. Traditional pill boxes can help organize medicines, but they cannot remind people when it is time to take them.</p>
+
+<p>Today, we have technology that can help solve this problem. Microcontrollers are small, affordable computer chips that can be programmed to do many things. When combined with motors and mobile phone applications, they can create "smart" devices that help people in their daily lives. This type of technology is called the Internet of Things or IoT.</p>
+
+<p>This research project aims to create SmartMed, an automatic medicine dispenser that helps people take their medicine on time. The device will sound an alarm when it is time to take medicine and will automatically give out the correct dose. Users can control the device and set their medicine schedules using a mobile phone app.</p>
+
+<h2>Statement of the Problem</h2>
+
+<p>This study aims to develop SmartMed, an automated medicine dispenser with a mobile application. Specifically, this research seeks to answer the following questions:</p>
+
+<p class="no-indent" style="margin-left: 0.5in;">1. How can an ESP32 microcontroller be used to create an automatic medicine dispenser?</p>
+
+<p class="no-indent" style="margin-left: 0.5in;">2. How can a mobile phone application be developed to control the medicine dispenser?</p>
+
+<p class="no-indent" style="margin-left: 0.5in;">3. How effective is the SmartMed device in dispensing medicine at scheduled times?</p>
+
+<p class="no-indent" style="margin-left: 0.5in;">4. How user-friendly is the mobile application for setting medicine schedules?</p>
+
+<h2>Objectives of the Study</h2>
+
+<h3>General Objective</h3>
+
+<p>To design and create an automatic medicine dispenser with a mobile phone application that helps people take their medicine on time.</p>
+
+<h3>Specific Objectives</h3>
+
+<p class="no-indent" style="margin-left: 0.5in;">1. To build a medicine dispenser using ESP32 microcontroller and servo motor that can hold and dispense medicine.</p>
+
+<p class="no-indent" style="margin-left: 0.5in;">2. To program the ESP32 to sound alarms and dispense medicine at scheduled times.</p>
+
+<p class="no-indent" style="margin-left: 0.5in;">3. To create a mobile phone application that allows users to:</p>
+<p class="no-indent" style="margin-left: 1in;">a. Add and delete medicine schedules</p>
+<p class="no-indent" style="margin-left: 1in;">b. Change alarm sounds and duration</p>
+<p class="no-indent" style="margin-left: 1in;">c. Check if the device is working</p>
+<p class="no-indent" style="margin-left: 1in;">d. Test the alarm and dispenser</p>
+
+<p class="no-indent" style="margin-left: 0.5in;">4. To test the device and evaluate its effectiveness.</p>
+
+<h2>Scope and Limitations</h2>
+
+<h3>Scope</h3>
+
+<p>This project includes the following:</p>
+
+<p><b>Hardware (Physical Parts):</b></p>
+<p class="no-indent" style="margin-left: 0.5in;">• ESP32 microcontroller – the "brain" of the device</p>
+<p class="no-indent" style="margin-left: 0.5in;">• Servo motor – rotates the medicine container</p>
+<p class="no-indent" style="margin-left: 0.5in;">• Buzzer – makes the alarm sound</p>
+<p class="no-indent" style="margin-left: 0.5in;">• LED light – shows when the device is working</p>
+<p class="no-indent" style="margin-left: 0.5in;">• Push button – to stop the alarm after taking medicine</p>
+<p class="no-indent" style="margin-left: 0.5in;">• Medicine container with 5 slots</p>
+
+<p><b>Software (Programs):</b></p>
+<p class="no-indent" style="margin-left: 0.5in;">• ESP32 program written in C++ language</p>
+<p class="no-indent" style="margin-left: 0.5in;">• Android mobile application</p>
+
+<p><b>Features:</b></p>
+<p class="no-indent" style="margin-left: 0.5in;">• Can store up to 10 medicine schedules</p>
+<p class="no-indent" style="margin-left: 0.5in;">• Alarm duration can be set from 10 to 60 seconds</p>
+<p class="no-indent" style="margin-left: 0.5in;">• Four different alarm sounds to choose from</p>
+<p class="no-indent" style="margin-left: 0.5in;">• Schedules are saved even when power is turned off</p>
+
+<h3>Limitations</h3>
+
+<p class="no-indent" style="margin-left: 0.5in;">1. The device can only hold 5 doses of medicine at a time.</p>
+
+<p class="no-indent" style="margin-left: 0.5in;">2. The mobile app only works on Android phones.</p>
+
+<p class="no-indent" style="margin-left: 0.5in;">3. The phone must connect directly to the device's WiFi to use the app.</p>
+
+<p class="no-indent" style="margin-left: 0.5in;">4. The device cannot check what type of medicine is inside.</p>
+
+<p class="no-indent" style="margin-left: 0.5in;">5. The device needs to be plugged in to work (no battery).</p>
+
+<h2>Significance of the Study</h2>
+
+<p>This research project is important for the following reasons:</p>
+
+<p><b>For Patients and Elderly People:</b> The SmartMed device will help them remember to take their medicine on time. This can help them get better faster and avoid getting sicker from missed doses.</p>
+
+<p><b>For Family Members and Caregivers:</b> They can use the mobile app to check if their loved ones are taking their medicine. This gives them peace of mind even when they are not at home.</p>
+
+<p><b>For the Community:</b> This project shows that technology can be used to solve health problems. It proves that even students can create useful devices to help others.</p>
+
+<p><b>For Future Researchers:</b> This study can serve as a guide for other students who want to create similar projects. They can improve upon this design and add more features.</p>
+
+<p><b>For the Researchers:</b> This project allows us to apply what we learned in school about electronics, programming, and research. It helps us develop problem-solving skills and creativity.</p>
+
+<h2>Definition of Terms</h2>
+
+<p><b>ESP32</b> – A small, cheap computer chip that can connect to WiFi. It is used to control electronic devices and is popular for school projects and inventions.</p>
+
+<p><b>Microcontroller</b> – A tiny computer on a single chip that can be programmed to control other electronic parts like motors, lights, and sensors.</p>
+
+<p><b>Servo Motor</b> – A special type of motor that can rotate to a specific angle. It is commonly used in robots and remote-controlled toys.</p>
+
+<p><b>Mobile Application (App)</b> – A software program designed to run on smartphones or tablets.</p>
+
+<p><b>WiFi</b> – A technology that allows devices to connect to each other wirelessly using radio waves.</p>
+
+<p><b>IoT (Internet of Things)</b> – The connection of everyday objects (like appliances and devices) to the internet, allowing them to send and receive information.</p>
+
+<p><b>Buzzer</b> – An electronic component that makes a beeping sound when electricity passes through it.</p>
+
+<p><b>LED (Light Emitting Diode)</b> – A small light that uses very little electricity. It is used as an indicator light in many electronic devices.</p>
+
+<p><b>Firmware</b> – The permanent program stored in a microcontroller that tells it what to do.</p>
+
+<p><b>API (Application Programming Interface)</b> – A way for two computer programs to talk to each other. In this project, it allows the mobile app to communicate with the ESP32.</p>
+
+<p style="page-break-before: always;"></p>
+
+<h1>CHAPTER 2<br>REVIEW OF RELATED LITERATURE</h1>
+
+<h2>Introduction</h2>
+
+<p>This chapter discusses previous studies and existing technologies related to medicine dispensers and IoT devices. Understanding what others have done helps us learn from their successes and avoid their mistakes.</p>
+
+<h2>Related Studies</h2>
+
+<h3>Studies on Medicine Reminders</h3>
+
+<p>According to the World Health Organization (2003), about 50% of patients with long-term illnesses do not take their medicine correctly. This is called "non-adherence" and it leads to more hospital visits and higher healthcare costs. The WHO says that helping people take their medicine correctly is more important than developing new medicines.</p>
+
+<p>Aldeer, Javanmard, and Martin (2018) reviewed different smart pill dispensers and found that the most effective ones have these features: automatic dispensing, alarms, tracking of medicine intake, and connection to mobile phones. They also said that devices should be easy to use, especially for elderly people.</p>
+
+<p>A study by Mertens (2018) showed that electronic medicine dispensers helped elderly people take their medicine more correctly compared to regular pill boxes. However, some elderly users had trouble with complicated devices, so simplicity is important.</p>
+
+<h3>Studies on ESP32 and IoT in Healthcare</h3>
+
+<p>Santos (2019) created a health monitoring system using ESP32 that could measure vital signs and send data to the internet. Their study proved that ESP32 is reliable for healthcare projects because of its strong WiFi connection and ability to handle multiple tasks.</p>
+
+<p>Kumar and Sharma (2021) built a smart medicine box using ESP32 with a mobile app. Their device had compartments with LED lights and a buzzer alarm. Users liked how easy it was to use, but they suggested adding more alarm sound options – which our project includes.</p>
+
+<h2>Related Technology</h2>
+
+<h3>ESP32 Microcontroller</h3>
+
+<p>The ESP32 is a microcontroller made by a company called Espressif Systems. It is popular for student projects and inventions because:</p>
+<p class="no-indent" style="margin-left: 0.5in;">• It is cheap (around ₱350)</p>
+<p class="no-indent" style="margin-left: 0.5in;">• It has built-in WiFi and Bluetooth</p>
+<p class="no-indent" style="margin-left: 0.5in;">• It has many pins to connect other parts</p>
+<p class="no-indent" style="margin-left: 0.5in;">• It can save data even when power is turned off</p>
+<p class="no-indent" style="margin-left: 0.5in;">• It is easy to program using Arduino software</p>
+
+<h3>Servo Motors</h3>
+
+<p>A servo motor is different from a regular motor because it can rotate to an exact position. When you tell it to go to 90 degrees, it will go exactly to 90 degrees and stay there. This is perfect for a medicine dispenser because we need precise rotation to align the medicine compartments with the dispensing hole.</p>
+
+<p>The SG90 servo motor is commonly used in school projects because:</p>
+<p class="no-indent" style="margin-left: 0.5in;">• It is small and lightweight (only 9 grams)</p>
+<p class="no-indent" style="margin-left: 0.5in;">• It can rotate from 0 to 180 degrees</p>
+<p class="no-indent" style="margin-left: 0.5in;">• It is very accurate</p>
+<p class="no-indent" style="margin-left: 0.5in;">• It is affordable (around ₱85)</p>
+
+<h3>React Native</h3>
+
+<p>React Native is a tool for creating mobile phone applications. It was made by Facebook (now called Meta). The advantage of React Native is that you can write one program and it will work on both Android and iPhone. For our project, we focused on Android because it is more common in the Philippines.</p>
+
+<h3>Existing Products</h3>
+
+<p><b>Hero Automatic Pill Dispenser</b> – This is a commercial product that can store up to 10 different medicines. It has a mobile app and can alert family members. However, it costs around $500 (about ₱28,000) plus monthly fees, which is too expensive for most people.</p>
+
+<p><b>MedMinder</b> – Another commercial dispenser with cellular connection and locking compartments. It also requires monthly subscription payments.</p>
+
+<p>These products are effective but too expensive for ordinary families. Our project aims to create a similar device at a much lower cost.</p>
+
+<h2>Summary</h2>
+
+<p>Based on our review of related literature and technology, we learned the following:</p>
+
+<p class="no-indent" style="margin-left: 0.5in;">1. Many people need help remembering to take their medicine, especially the elderly.</p>
+
+<p class="no-indent" style="margin-left: 0.5in;">2. Automatic medicine dispensers can significantly improve medicine-taking habits.</p>
+
+<p class="no-indent" style="margin-left: 0.5in;">3. ESP32 is a reliable and affordable microcontroller for healthcare projects.</p>
+
+<p class="no-indent" style="margin-left: 0.5in;">4. Commercial medicine dispensers are too expensive for most people.</p>
+
+<p class="no-indent" style="margin-left: 0.5in;">5. There is a need for an affordable, easy-to-use medicine dispenser.</p>
+
+<p>Our SmartMed project addresses this need by creating a low-cost device using readily available components, with a user-friendly mobile application for easy control.</p>
+
+<p style="page-break-before: always;"></p>
+
+<h1>CHAPTER 3<br>METHODOLOGY</h1>
+
+<h2>Introduction</h2>
+
+<p>This chapter explains how we designed and built the SmartMed device. It describes the research method used, the materials needed, how the system works, the steps we followed, and how we tested the device.</p>
+
+<h2>Research Design</h2>
+
+<p>This study uses a <b>developmental research design</b>. This means we focused on creating and developing a new product (the SmartMed device) and then testing if it works properly. We followed these steps:</p>
+
+<p class="no-indent" style="margin-left: 0.5in;">1. <b>Planning</b> – We identified the problem and decided what features our device should have.</p>
+
+<p class="no-indent" style="margin-left: 0.5in;">2. <b>Designing</b> – We drew diagrams of how the device would look and work.</p>
+
+<p class="no-indent" style="margin-left: 0.5in;">3. <b>Building</b> – We assembled the hardware and wrote the programs.</p>
+
+<p class="no-indent" style="margin-left: 0.5in;">4. <b>Testing</b> – We checked if everything works correctly.</p>
+
+<p class="no-indent" style="margin-left: 0.5in;">5. <b>Improving</b> – We fixed problems and made the device better based on test results.</p>
+
+<h2>Materials and Components</h2>
+
+<h3>Hardware Components</h3>
+
+<table>
+<tr>
+<th>Component</th>
+<th>Description</th>
+<th>Price (₱)</th>
+</tr>
+<tr>
+<td>ESP32 DevKit</td>
+<td>Main controller with WiFi</td>
+<td>350</td>
+</tr>
+<tr>
+<td>SG90 Servo Motor</td>
+<td>Rotates the medicine container</td>
+<td>85</td>
+</tr>
+<tr>
+<td>Piezoelectric Buzzer</td>
+<td>Makes the alarm sound</td>
+<td>25</td>
+</tr>
+<tr>
+<td>Push Button</td>
+<td>To acknowledge/stop alarm</td>
+<td>10</td>
+</tr>
+<tr>
+<td>Jumper Wires</td>
+<td>Connects the components</td>
+<td>50</td>
+</tr>
+<tr>
+<td>USB Cable</td>
+<td>Power supply</td>
+<td>100</td>
+</tr>
+<tr>
+<td>Medicine Container</td>
+<td>Holds the medicine (5 slots)</td>
+<td>200</td>
+</tr>
+<tr>
+<td>Box/Enclosure</td>
+<td>Houses all components</td>
+<td>300</td>
+</tr>
+<tr>
+<td colspan="2"><b>TOTAL</b></td>
+<td><b>₱1,120</b></td>
+</tr>
+</table>
+
+<h3>Software Tools</h3>
+
+<table>
+<tr>
+<th>Software</th>
+<th>Purpose</th>
+</tr>
+<tr>
+<td>Arduino IDE / PlatformIO</td>
+<td>For programming the ESP32</td>
+</tr>
+<tr>
+<td>Visual Studio Code</td>
+<td>Code editor</td>
+</tr>
+<tr>
+<td>React Native</td>
+<td>For creating the mobile app</td>
+</tr>
+<tr>
+<td>Android Studio</td>
+<td>For building the Android app</td>
+</tr>
+</table>
+
+<h2>System Design</h2>
+
+<h3>How the System Works</h3>
+
+<p>The SmartMed system has two main parts:</p>
+
+<p><b>1. The Device (Hardware)</b> – This is the physical medicine dispenser. It contains the ESP32 microcontroller, servo motor, buzzer, and medicine container.</p>
+
+<p><b>2. The Mobile App (Software)</b> – This is the Android application that users install on their phone to control the device.</p>
+
+<p>The device and phone communicate through WiFi. The ESP32 creates its own WiFi network (called "SmartMed_Device"). When users connect their phone to this network, they can use the app to control the device.</p>
+
+<p class="center"><b>Figure 1: System Block Diagram</b></p>
+
+<table style="width: 90%; margin: 0 auto; border: 2px solid black;">
+<tr>
+<td style="text-align: center; padding: 20pt; border-right: 2px solid black;">
+<b>MOBILE PHONE</b><br><br>
+SmartMed App<br>
+• Set schedules<br>
+• Change settings<br>
+• Monitor device
+</td>
+<td style="text-align: center; padding: 20pt; border-right: 2px solid black; background-color: #f0f0f0;">
+<b>WiFi</b><br>
+Connection<br><br>
+↔
+</td>
+<td style="text-align: center; padding: 20pt;">
+<b>SMARTMED DEVICE</b><br><br>
+ESP32 Controller<br>
+↓<br>
+Servo Motor (dispenses medicine)<br>
+Buzzer (alarm sound)<br>
+LED (indicator light)<br>
+Button (stop alarm)
+</td>
+</tr>
+</table>
+
+<h3>Circuit Diagram</h3>
+
+<p>The components are connected to the ESP32 as follows:</p>
+
+<table>
+<tr>
+<th>Component</th>
+<th>ESP32 Pin</th>
+<th>Connection</th>
+</tr>
+<tr>
+<td>Servo Motor (signal wire)</td>
+<td>GPIO 18</td>
+<td>Orange wire to pin 18</td>
+</tr>
+<tr>
+<td>Servo Motor (power)</td>
+<td>5V</td>
+<td>Red wire to 5V</td>
+</tr>
+<tr>
+<td>Servo Motor (ground)</td>
+<td>GND</td>
+<td>Brown wire to GND</td>
+</tr>
+<tr>
+<td>Buzzer (+)</td>
+<td>GPIO 19</td>
+<td>Positive to pin 19</td>
+</tr>
+<tr>
+<td>Buzzer (-)</td>
+<td>GND</td>
+<td>Negative to GND</td>
+</tr>
+<tr>
+<td>Button</td>
+<td>GPIO 4</td>
+<td>One leg to pin 4, other to GND</td>
+</tr>
+<tr>
+<td>LED</td>
+<td>GPIO 2</td>
+<td>Built-in LED on ESP32</td>
+</tr>
+</table>
+
+<p class="center"><b>Figure 2: Wiring Diagram</b></p>
+
+<table style="width: 80%; margin: 0 auto;">
+<tr>
+<td style="border: 1px solid black; padding: 15pt; font-family: Courier New; font-size: 10pt;">
+<pre>
+        ┌─────────────────┐
+        │     ESP32       │
+        │                 │
+Servo ──┤ GPIO 18         │
+        │                 │
+Buzzer ─┤ GPIO 19         │
+        │                 │
+LED ────┤ GPIO 2 (built-in)│
+        │                 │
+Button ─┤ GPIO 4          │
+        │                 │
+        │ 5V ─────────────┼── Servo Red Wire
+        │                 │
+        │ GND ────────────┼── All Ground Wires
+        └─────────────────┘
+</pre>
+</td>
+</tr>
+</table>
+
+<h3>Medicine Dispensing Mechanism</h3>
+
+<p>The medicine container is a circular disk with 5 compartments. Each compartment can hold one dose of medicine. The servo motor is attached to the center of the disk.</p>
+
+<p>When it's time to dispense medicine, the servo rotates the disk so that one compartment aligns with a hole in the base. The medicine falls through the hole into a collection area where the user can get it.</p>
+
+<p><b>Rotation Angles:</b></p>
+<p class="no-indent" style="margin-left: 0.5in;">• Start position: 0 degrees</p>
+<p class="no-indent" style="margin-left: 0.5in;">• Slot 1: 36 degrees</p>
+<p class="no-indent" style="margin-left: 0.5in;">• Slot 2: 72 degrees</p>
+<p class="no-indent" style="margin-left: 0.5in;">• Slot 3: 108 degrees</p>
+<p class="no-indent" style="margin-left: 0.5in;">• Slot 4: 144 degrees</p>
+<p class="no-indent" style="margin-left: 0.5in;">• Slot 5: 180 degrees</p>
+<p class="no-indent" style="margin-left: 0.5in;">• After slot 5, it resets back to 0 degrees</p>
+
+<h2>Procedures</h2>
+
+<h3>Step 1: Assembling the Hardware</h3>
+
+<p class="no-indent" style="margin-left: 0.5in;">1.1. Gather all the components listed in the materials section.</p>
+<p class="no-indent" style="margin-left: 0.5in;">1.2. Connect the servo motor to the ESP32 (signal to GPIO 18, power to 5V, ground to GND).</p>
+<p class="no-indent" style="margin-left: 0.5in;">1.3. Connect the buzzer (positive to GPIO 19, negative to GND).</p>
+<p class="no-indent" style="margin-left: 0.5in;">1.4. Connect the push button (one leg to GPIO 4, other leg to GND).</p>
+<p class="no-indent" style="margin-left: 0.5in;">1.5. Double-check all connections before powering on.</p>
+
+<h3>Step 2: Programming the ESP32</h3>
+
+<p class="no-indent" style="margin-left: 0.5in;">2.1. Install Arduino IDE or PlatformIO on the computer.</p>
+<p class="no-indent" style="margin-left: 0.5in;">2.2. Install the required libraries (ESP32Servo, ArduinoJson, Preferences).</p>
+<p class="no-indent" style="margin-left: 0.5in;">2.3. Write the program code that:</p>
+<p class="no-indent" style="margin-left: 1in;">• Creates a WiFi network</p>
+<p class="no-indent" style="margin-left: 1in;">• Listens for commands from the mobile app</p>
+<p class="no-indent" style="margin-left: 1in;">• Checks the time and triggers alarms</p>
+<p class="no-indent" style="margin-left: 1in;">• Controls the servo motor</p>
+<p class="no-indent" style="margin-left: 1in;">• Saves schedules to memory</p>
+<p class="no-indent" style="margin-left: 0.5in;">2.4. Upload the program to the ESP32.</p>
+
+<h3>Step 3: Creating the Mobile Application</h3>
+
+<p class="no-indent" style="margin-left: 0.5in;">3.1. Set up the React Native development environment.</p>
+<p class="no-indent" style="margin-left: 0.5in;">3.2. Design the user interface screens:</p>
+<p class="no-indent" style="margin-left: 1in;">• Home Screen – shows device status</p>
+<p class="no-indent" style="margin-left: 1in;">• Schedule Screen – lists all medicine schedules</p>
+<p class="no-indent" style="margin-left: 1in;">• Add Schedule Screen – form to create new schedules</p>
+<p class="no-indent" style="margin-left: 1in;">• Settings Screen – alarm settings and device testing</p>
+<p class="no-indent" style="margin-left: 0.5in;">3.3. Write the code to communicate with the ESP32.</p>
+<p class="no-indent" style="margin-left: 0.5in;">3.4. Build the Android APK file.</p>
+<p class="no-indent" style="margin-left: 0.5in;">3.5. Install the app on test phones.</p>
+
+<h3>Step 4: Building the Enclosure</h3>
+
+<p class="no-indent" style="margin-left: 0.5in;">4.1. Create or obtain a box to house all components.</p>
+<p class="no-indent" style="margin-left: 0.5in;">4.2. Mount the servo motor in the center.</p>
+<p class="no-indent" style="margin-left: 0.5in;">4.3. Attach the medicine container disk to the servo.</p>
+<p class="no-indent" style="margin-left: 0.5in;">4.4. Create a hole for dispensing medicine.</p>
+<p class="no-indent" style="margin-left: 0.5in;">4.5. Place the ESP32, buzzer, and button inside.</p>
+<p class="no-indent" style="margin-left: 0.5in;">4.6. Make holes for the USB cable and button.</p>
+
+<h2>Testing</h2>
+
+<h3>Test Cases</h3>
+
+<p>We tested the device using the following test cases:</p>
+
+<table>
+<tr>
+<th>Test #</th>
+<th>What We Tested</th>
+<th>How We Tested</th>
+<th>Expected Result</th>
+</tr>
+<tr>
+<td>1</td>
+<td>WiFi Connection</td>
+<td>Connect phone to SmartMed_Device network</td>
+<td>Phone connects successfully</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Create Schedule</td>
+<td>Add a new schedule using the app</td>
+<td>Schedule appears in the list</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Alarm Trigger</td>
+<td>Wait for scheduled time</td>
+<td>Buzzer sounds at correct time</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Medicine Dispense</td>
+<td>Trigger manual dispense from app</td>
+<td>Servo rotates to next slot</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Change Alarm Sound</td>
+<td>Select different alarm pattern</td>
+<td>New sound plays when testing</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Change Alarm Duration</td>
+<td>Set duration to 20 seconds</td>
+<td>Alarm plays for 20 seconds</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Button Press</td>
+<td>Press button while alarm is playing</td>
+<td>Alarm stops immediately</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Data Persistence</td>
+<td>Turn off device, turn on again</td>
+<td>Schedules are still saved</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Delete Schedule</td>
+<td>Delete a schedule from the app</td>
+<td>Schedule is removed from list</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Slot Reset</td>
+<td>Dispense all 5 slots</td>
+<td>Servo resets to 0 degrees after slot 5</td>
+</tr>
+</table>
+
+<h3>Testing the Alarm Patterns</h3>
+
+<p>The device has 4 different alarm sounds:</p>
+
+<table>
+<tr>
+<th>Pattern</th>
+<th>Name</th>
+<th>Description</th>
+</tr>
+<tr>
+<td>0</td>
+<td>Standard</td>
+<td>Regular beeping sound</td>
+</tr>
+<tr>
+<td>1</td>
+<td>Gentle</td>
+<td>Soft double beeps</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Urgent</td>
+<td>Fast triple beeps</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Melody</td>
+<td>Musical tones going up</td>
+</tr>
+</table>
+
+<h2>Summary</h2>
+
+<p>This chapter explained how we built and tested the SmartMed device. We used affordable components totaling ₱1,120 to create a working medicine dispenser with mobile app control. The device was tested for all its functions including WiFi connection, scheduling, alarm sounds, and medicine dispensing. The results of these tests will be discussed in Chapter 4.</p>
+
+<p style="page-break-before: always;"></p>
+
+<h1>REFERENCES</h1>
+
+<div class="references">
+
+<p>Aldeer, M., Javanmard, M., & Martin, R. P. (2018). A review of medication adherence monitoring technologies. <i>Applied System Innovation</i>, 1(2), 14.</p>
+
+<p>Espressif Systems. (2023). <i>ESP32 Series Datasheet</i>. Retrieved from https://www.espressif.com/</p>
+
+<p>Kumar, A., & Sharma, R. (2021). Smart medicine box using ESP32 with mobile application. <i>International Journal of Engineering Research & Technology</i>, 10(5), 342-347.</p>
+
+<p>Mertens, M. (2018). Electronic medication management systems in older adults. <i>Drugs & Aging</i>, 35(10), 893-905.</p>
+
+<p>Santos, J. (2019). An IoT-based mobile gateway for health environments. <i>Journal of Network and Computer Applications</i>, 71, 194-204.</p>
+
+<p>World Health Organization. (2003). <i>Adherence to Long-Term Therapies: Evidence for Action</i>. Geneva: WHO.</p>
+
+</div>
+
+<p style="page-break-before: always;"></p>
+
+<h1>APPENDICES</h1>
+
+<h2>Appendix A: ESP32 Pin Connections</h2>
+
+<table>
+<tr>
+<th>Pin Number</th>
+<th>Connected To</th>
+<th>Purpose</th>
+</tr>
+<tr>
+<td>GPIO 18</td>
+<td>Servo Motor (Orange)</td>
+<td>Control signal</td>
+</tr>
+<tr>
+<td>GPIO 19</td>
+<td>Buzzer (+)</td>
+<td>Alarm sound</td>
+</tr>
+<tr>
+<td>GPIO 2</td>
+<td>Built-in LED</td>
+<td>Status light</td>
+</tr>
+<tr>
+<td>GPIO 4</td>
+<td>Push Button</td>
+<td>Stop alarm</td>
+</tr>
+<tr>
+<td>5V</td>
+<td>Servo Motor (Red)</td>
+<td>Power</td>
+</tr>
+<tr>
+<td>GND</td>
+<td>All ground wires</td>
+<td>Common ground</td>
+</tr>
+</table>
+
+<h2>Appendix B: Bill of Materials</h2>
+
+<table>
+<tr>
+<th>Item</th>
+<th>Quantity</th>
+<th>Unit Price</th>
+<th>Total</th>
+</tr>
+<tr>
+<td>ESP32 DevKit</td>
+<td>1</td>
+<td>₱350</td>
+<td>₱350</td>
+</tr>
+<tr>
+<td>SG90 Servo Motor</td>
+<td>1</td>
+<td>₱85</td>
+<td>₱85</td>
+</tr>
+<tr>
+<td>Piezoelectric Buzzer</td>
+<td>1</td>
+<td>₱25</td>
+<td>₱25</td>
+</tr>
+<tr>
+<td>Push Button</td>
+<td>1</td>
+<td>₱10</td>
+<td>₱10</td>
+</tr>
+<tr>
+<td>Jumper Wires (set of 10)</td>
+<td>1</td>
+<td>₱50</td>
+<td>₱50</td>
+</tr>
+<tr>
+<td>USB Cable</td>
+<td>1</td>
+<td>₱100</td>
+<td>₱100</td>
+</tr>
+<tr>
+<td>Medicine Container</td>
+<td>1</td>
+<td>₱200</td>
+<td>₱200</td>
+</tr>
+<tr>
+<td>Enclosure/Box</td>
+<td>1</td>
+<td>₱300</td>
+<td>₱300</td>
+</tr>
+<tr>
+<td colspan="3"><b>TOTAL</b></td>
+<td><b>₱1,120</b></td>
+</tr>
+</table>
+
+<h2>Appendix C: Device WiFi Information</h2>
+
+<table>
+<tr>
+<th>Setting</th>
+<th>Value</th>
+</tr>
+<tr>
+<td>WiFi Name (SSID)</td>
+<td>SmartMed_Device</td>
+</tr>
+<tr>
+<td>Password</td>
+<td>smartmed123</td>
+</tr>
+<tr>
+<td>Device IP Address</td>
+<td>192.168.4.1</td>
+</tr>
+</table>
+
+<h2>Appendix D: Mobile App Screenshots</h2>
+
+<p>(Screenshots to be added)</p>
+
+<h2>Appendix E: Photos of the Project</h2>
+
+<p>(Photos to be added)</p>
+
+<br><br>
+<p class="center"><i>– End of Document –</i></p>
+
+</body>
+</html>

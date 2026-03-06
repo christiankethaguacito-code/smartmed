@@ -27,6 +27,7 @@ interface Schedule {
   enabled: boolean;
   interval: number;
   pillCount: number;
+  slot: number;  // 1 = Slot 1 (Medicine 1), 2 = Slot 2 (Medicine 2)
   lastDispensed?: Date;
 }
 
@@ -34,6 +35,7 @@ const ScheduleScreen = ({navigation}: any) => {
   const [schedules, setSchedules] = useState<Schedule[]>([]);
   const [loading, setLoading] = useState(false);
   const [filter, setFilter] = useState<'all' | 'active' | 'inactive'>('all');
+  const [slotFilter, setSlotFilter] = useState<'all' | 1 | 2>('all');
   const [currentTime, setCurrentTime] = useState(new Date());
 
   useEffect(() => {
@@ -43,6 +45,14 @@ const ScheduleScreen = ({navigation}: any) => {
     }, 60000);
     return () => clearInterval(interval);
   }, []);
+
+  // Auto-refresh when screen comes into focus (e.g., after adding schedule)
+  useEffect(() => {
+    const unsubscribe = navigation.addListener('focus', () => {
+      fetchSchedules();
+    });
+    return unsubscribe;
+  }, [navigation, fetchSchedules]);
 
   const fetchSchedules = useCallback(async () => {
     const connType = DeviceService.getConnectionType();
@@ -132,8 +142,11 @@ const ScheduleScreen = ({navigation}: any) => {
   };
 
   const filteredSchedules = schedules.filter(s => {
-    if (filter === 'active') return s.enabled;
-    if (filter === 'inactive') return !s.enabled;
+    // Status filter
+    if (filter === 'active' && !s.enabled) return false;
+    if (filter === 'inactive' && s.enabled) return false;
+    // Slot filter
+    if (slotFilter !== 'all' && s.slot !== slotFilter) return false;
     return true;
   });
 
@@ -153,7 +166,10 @@ const ScheduleScreen = ({navigation}: any) => {
               </View>
               <View style={styles.nameContainer}>
                 <Text style={styles.medicationName}>{item.name}</Text>
-                <Text style={styles.pillCount}>{item.pillCount} pills</Text>
+                <View style={styles.slotBadge}>
+                  <Icon name={item.slot === 1 ? 'looks-one' : 'looks-two'} size={14} color="#fff" />
+                  <Text style={styles.slotBadgeText}>Slot {item.slot}</Text>
+                </View>
               </View>
             </View>
 
@@ -255,6 +271,19 @@ const ScheduleScreen = ({navigation}: any) => {
                 activeOpacity={0.7}>
                 <Text style={[styles.filterText, filter === f && styles.filterTextActive]}>
                   {f.charAt(0).toUpperCase() + f.slice(1)}
+                </Text>
+              </TouchableOpacity>
+            ))}
+          </View>
+          <View style={styles.slotFilterContainer}>
+            {([{key: 'all', label: 'All Slots'}, {key: 1, label: 'Slot 1'}, {key: 2, label: 'Slot 2'}] as const).map(s => (
+              <TouchableOpacity
+                key={String(s.key)}
+                style={[styles.slotFilterChip, slotFilter === s.key && styles.slotFilterChipActive]}
+                onPress={() => setSlotFilter(s.key as 'all' | 1 | 2)}
+                activeOpacity={0.7}>
+                <Text style={[styles.slotFilterText, slotFilter === s.key && styles.slotFilterTextActive]}>
+                  {s.label}
                 </Text>
               </TouchableOpacity>
             ))}
@@ -391,6 +420,47 @@ const styles = StyleSheet.create({
     color: '#fff',
     opacity: 0.8,
     marginTop: 2,
+  },
+  slotBadge: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    backgroundColor: 'rgba(255,255,255,0.25)',
+    paddingHorizontal: 8,
+    paddingVertical: 3,
+    borderRadius: 8,
+    gap: 4,
+    alignSelf: 'flex-start',
+    marginTop: 4,
+  },
+  slotBadgeText: {
+    fontSize: 11,
+    fontWeight: '700',
+    color: '#fff',
+  },
+  slotFilterContainer: {
+    flexDirection: 'row',
+    gap: 8,
+    marginTop: 10,
+  },
+  slotFilterChip: {
+    paddingHorizontal: 16,
+    paddingVertical: 8,
+    borderRadius: 16,
+    backgroundColor: 'rgba(255,255,255,0.15)',
+    borderWidth: 1,
+    borderColor: 'rgba(255,255,255,0.3)',
+  },
+  slotFilterChipActive: {
+    backgroundColor: '#fff',
+    borderColor: '#fff',
+  },
+  slotFilterText: {
+    fontSize: 12,
+    fontWeight: '600',
+    color: '#fff',
+  },
+  slotFilterTextActive: {
+    color: '#764ba2',
   },
   toggleContainer: {
     padding: 8,

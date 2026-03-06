@@ -1,4 +1,5 @@
-import React, {createContext, useContext, useState, useEffect, ReactNode} from 'react';
+import React, {createContext, useContext, useState, useEffect, useRef, ReactNode} from 'react';
+import {AppState, AppStateStatus} from 'react-native';
 import DeviceService from '../services/DeviceService';
 import {LoggerService} from '../services/LoggerService';
 
@@ -35,9 +36,11 @@ export const AppProvider: React.FC<{children: ReactNode}> = ({children}) => {
   });
 
   const [liveUpdateCount, setLiveUpdateCount] = useState(0);
+  const [autoConnectAttempted, setAutoConnectAttempted] = useState(false);
 
   useEffect(() => {
-    initializeDevice();
+    // Auto-connect when app starts
+    autoConnectOnStart();
   }, []);
 
   useEffect(() => {
@@ -51,8 +54,66 @@ export const AppProvider: React.FC<{children: ReactNode}> = ({children}) => {
     return () => clearInterval(interval);
   }, [liveUpdateCount]);
 
+  // Listen for app state changes (foreground/background)
+  const appState = useRef(AppState.currentState);
+  
+  useEffect(() => {
+    const subscription = AppState.addEventListener('change', handleAppStateChange);
+    return () => subscription?.remove();
+  }, []);
+
+  const handleAppStateChange = async (nextAppState: AppStateStatus) => {
+    // When app comes to foreground from background
+    if (appState.current.match(/inactive|background/) && nextAppState === 'active') {
+      LoggerService.info('App came to foreground, checking connection...');
+      
+      // If not connected, try to reconnect
+      if (!DeviceService.isConnected()) {
+        try {
+          const connected = await DeviceService.connectViaWiFi();
+          if (connected) {
+            LoggerService.success('Reconnected to ESP32 on app resume');
+            await checkConnection(true);
+          }
+        } catch (error) {
+          LoggerService.warning('Reconnect on resume failed', {error});
+        }
+      } else {
+        // Already connected, just refresh data
+        await checkConnection(true);
+      }
+    }
+    appState.current = nextAppState;
+  };
+
   const startLiveUpdates = () => setLiveUpdateCount(prev => prev + 1);
   const stopLiveUpdates = () => setLiveUpdateCount(prev => Math.max(0, prev - 1));
+
+  // Auto-connect to ESP32 when app opens
+  const autoConnectOnStart = async () => {
+    if (autoConnectAttempted) return;
+    setAutoConnectAttempted(true);
+    
+    LoggerService.info('Auto-connecting to ESP32...');
+    setDeviceState(prev => ({...prev, loading: true}));
+    
+    try {
+      // Try to connect via WiFi (assuming phone is already on SmartMed WiFi)
+      const connected = await DeviceService.connectViaWiFi();
+      
+      if (connected) {
+        LoggerService.success('Auto-connected to ESP32!');
+        // Refresh device data after connecting
+        await checkConnection(true);
+      } else {
+        LoggerService.info('Auto-connect: Device not found (connect manually if needed)');
+      }
+    } catch (error) {
+      LoggerService.warning('Auto-connect failed', {error});
+    } finally {
+      setDeviceState(prev => ({...prev, loading: false}));
+    }
+  };
 
   const initializeDevice = async () => {
     await checkConnection(false);

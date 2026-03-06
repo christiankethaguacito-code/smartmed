@@ -19,6 +19,7 @@ const AddScheduleScreen = ({navigation, route}: any) => {
   const [name, setName] = useState('');
   const [selectedTime, setSelectedTime] = useState(new Date());
   const [interval, setInterval] = useState('0');
+  const [selectedSlot, setSelectedSlot] = useState<1 | 2>(1);
   const [isTimePickerVisible, setTimePickerVisible] = useState(false);
 
   const handleConfirmTime = (time: Date) => {
@@ -71,6 +72,7 @@ const AddScheduleScreen = ({navigation, route}: any) => {
         minute: selectedTime.getMinutes(),
         interval: intervalNum,
         name: name.trim(),
+        slot: selectedSlot,
       });
 
       showToast.success('Medication schedule added successfully');
@@ -137,6 +139,45 @@ const AddScheduleScreen = ({navigation, route}: any) => {
           onChangeText={setName}
           maxLength={31}
         />
+      </View>
+
+      <View style={styles.section}>
+        <Text style={styles.label}>Medicine Slot</Text>
+        <Text style={styles.slotDescription}>Select which dispenser slot this medicine is in</Text>
+        <View style={styles.slotContainer}>
+          <TouchableOpacity
+            style={[
+              styles.slotButton,
+              selectedSlot === 1 && styles.slotButtonActive,
+            ]}
+            onPress={() => setSelectedSlot(1)}>
+            <Icon name="looks-one" size={28} color={selectedSlot === 1 ? '#fff' : '#667eea'} />
+            <Text style={[
+              styles.slotButtonText,
+              selectedSlot === 1 && styles.slotButtonTextActive,
+            ]}>Slot 1</Text>
+            <Text style={[
+              styles.slotSubtext,
+              selectedSlot === 1 && styles.slotSubtextActive,
+            ]}>Medicine 1</Text>
+          </TouchableOpacity>
+          <TouchableOpacity
+            style={[
+              styles.slotButton,
+              selectedSlot === 2 && styles.slotButtonActive,
+            ]}
+            onPress={() => setSelectedSlot(2)}>
+            <Icon name="looks-two" size={28} color={selectedSlot === 2 ? '#fff' : '#764ba2'} />
+            <Text style={[
+              styles.slotButtonText,
+              selectedSlot === 2 && styles.slotButtonTextActive,
+            ]}>Slot 2</Text>
+            <Text style={[
+              styles.slotSubtext,
+              selectedSlot === 2 && styles.slotSubtextActive,
+            ]}>Medicine 2</Text>
+          </TouchableOpacity>
+        </View>
       </View>
 
       <View style={styles.section}>
@@ -254,6 +295,46 @@ const styles = StyleSheet.create({
     fontWeight: '600',
     color: '#333',
     marginBottom: 12,
+  },
+  slotDescription: {
+    fontSize: 13,
+    color: '#888',
+    marginBottom: 12,
+    marginTop: -4,
+  },
+  slotContainer: {
+    flexDirection: 'row',
+    gap: 12,
+  },
+  slotButton: {
+    flex: 1,
+    borderWidth: 2,
+    borderColor: '#ddd',
+    borderRadius: 12,
+    padding: 16,
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: 6,
+    backgroundColor: '#f8f9fa',
+  },
+  slotButtonActive: {
+    backgroundColor: '#667eea',
+    borderColor: '#667eea',
+  },
+  slotButtonText: {
+    fontSize: 16,
+    fontWeight: '700',
+    color: '#333',
+  },
+  slotButtonTextActive: {
+    color: '#fff',
+  },
+  slotSubtext: {
+    fontSize: 12,
+    color: '#888',
+  },
+  slotSubtextActive: {
+    color: 'rgba(255,255,255,0.8)',
   },
   input: {
     borderWidth: 1,

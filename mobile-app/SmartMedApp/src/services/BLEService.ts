@@ -392,15 +392,17 @@ class BLEService {
     minute: number;
     interval: number;
     name: string;
+    slot?: number;
   }) {
     await this.sendCommand({
       action: 'addSchedule',
       ...schedule,
+      slot: schedule.slot || 1,
     });
   }
 
-  async manualDispense() {
-    await this.sendCommand({action: 'dispense'});
+  async manualDispense(slot: number = 1) {
+    await this.sendCommand({action: 'dispense', slot});
   }
 
   async toggleSchedule(id: number, enabled: boolean) {

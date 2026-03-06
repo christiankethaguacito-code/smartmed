@@ -2,17 +2,17 @@
 #define CONFIG_H
 
 // Pin definitions
-#define SERVO_PIN 18          // Servo motor for rotating disk
+#define SERVO1_PIN 18         // Servo 1 - Slot 1 (Medicine 1) 180° standard servo
+#define SERVO2_PIN 5          // Servo 2 - Slot 2 (Medicine 2) 180° standard servo
 #define BUZZER_PIN 19         // Buzzer for alarm
-#define IR_SENSOR_PIN 21      // IR sensor to detect hand
-#define PILL_DETECT_PIN 22    // Sensor to confirm pill dropped
-#define LED_PIN 2             // Status LED
 #define BATTERY_PIN 34        // Battery voltage monitoring (ADC pin)
 
-// Servo positions (adjust based on your rotating disk mechanism)
-#define HOME_POSITION 0       // Home position
-#define DISPENSE_POSITION 60  // Rotation angle to dispense one pill (60° for 6-slot disk)
-#define SLOTS_COUNT 6         // Number of pill slots in rotating disk
+// 180° standard position servo settings
+#define SERVO_DEFAULT_HOME 0        // Default home angle (degrees)
+#define SERVO_DEFAULT_DISPENSE 180  // Default dispense angle (degrees)
+#define SERVO_DEFAULT_HOLD 500      // Default hold time at dispense position (ms)
+#define SERVO_DEFAULT_MOVE 500      // Default time for servo to reach position (ms)
+#define SLOTS_COUNT 2               // Number of medicine slots (1 servo per slot)
 
 // WiFi AP credentials (must match mobile app config.ts)
 #define AP_SSID "SmartMed_Device"
@@ -25,7 +25,7 @@
 
 // Timing constants
 #define ALARM_INTERVAL 1000       // Alarm beep interval (ms)
-#define HAND_DETECT_TIMEOUT 30000 // Wait 30 seconds for hand detection
+#define ALARM_DURATION 30000      // Alarm duration before auto-stop (ms)
 #define SERVO_MOVE_DELAY 1000     // Delay for servo movement completion
 
 // Battery thresholds
@@ -38,10 +38,9 @@
 // Device states
 enum DispenserState {
   IDLE,
-  ALARM_TRIGGERED,
-  WAITING_FOR_HAND,
+  ALARM_RINGING,
   DISPENSING,
-  PILL_DROPPED,
+  DISPENSED,
   ERROR_STATE
 };
 
@@ -51,6 +50,7 @@ struct MedicationSchedule {
   int hour;
   int minute;
   int intervalHours;  // Repeat interval in hours (0 = once daily)
+  int slot;           // 1 = Slot 1 (Medicine 1), 2 = Slot 2 (Medicine 2)
   char name[32];
   unsigned long lastDispensed;
 };

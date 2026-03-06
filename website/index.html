@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartMed - Smart Medication Dispenser</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="icon" type="image/png" href="images/logo.png">
+    <link rel="apple-touch-icon" href="images/logo.png">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container nav-container">
+            <a href="#" class="logo">
+                <img src="images/logo.png" alt="SmartMed Logo" class="logo-img">
+                <span>SmartMed</span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="#features">Features</a></li>
+                <li><a href="#hardware">Hardware</a></li>
+                <li><a href="#app">App</a></li>
+                <li><a href="#team">Team</a></li>
+                <li><a href="#download" class="btn btn-primary btn-sm">Download</a></li>
+            </ul>
+            <button class="mobile-menu-btn" aria-label="Toggle menu">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu-overlay"></div>
+    <div class="mobile-menu">
+        <ul class="mobile-nav-links">
+            <li><a href="#features">Features</a></li>
+            <li><a href="#hardware">Hardware</a></li>
+            <li><a href="#app">App</a></li>
+            <li><a href="#team">Team</a></li>
+            <li><a href="#download">Download App</a></li>
+        </ul>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-bg"></div>
+        <div class="container hero-container">
+            <div class="hero-content">
+                <div class="badge">
+                    <i class="fas fa-star"></i>
+                    <span>Grade 10-11 Research Project</span>
+                </div>
+                <h1>Never Miss Your <span class="gradient-text">Medication</span> Again</h1>
+                <p class="hero-subtitle">SmartMed is an IoT-based automated pill dispenser with mobile app control. Designed to help patients, especially the elderly, manage their medication schedules effortlessly.</p>
+                <div class="hero-buttons">
+                    <a href="#download" class="btn btn-primary btn-lg">
+                        <i class="fab fa-android"></i>
+                        Download App
+                    </a>
+                    <a href="#features" class="btn btn-outline btn-lg">
+                        <i class="fas fa-play"></i>
+                        Learn More
+                    </a>
+                </div>
+                <div class="hero-stats">
+                    <div class="stat">
+                        <span class="stat-number">100%</span>
+                        <span class="stat-label">Offline</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-number">3</span>
+                        <span class="stat-label">Pill Slots</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-number">10</span>
+                        <span class="stat-label">Researchers</span>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-image">
+                <div class="phone-mockup">
+                    <div class="phone-screen">
+                        <div class="app-preview">
+                            <div class="app-header">
+                                <i class="fas fa-pills"></i>
+                                <span>SmartMed</span>
+                            </div>
+                            <div class="app-status connected">
+                                <i class="fas fa-wifi"></i>
+                                <span>Connected</span>
+                            </div>
+                            <div class="app-card">
+                                <div class="card-title">Next Medication</div>
+                                <div class="card-time">08:00 AM</div>
+                                <div class="card-med">Paracetamol</div>
+                            </div>
+                            <div class="app-button">
+                                <i class="fas fa-prescription-bottle-medical"></i>
+                                <span>Dispense Now</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="floating-badge badge-1">
+                    <i class="fas fa-bell"></i>
+                    <span>Smart Alerts</span>
+                </div>
+                <div class="floating-badge badge-2">
+                    <i class="fas fa-clock"></i>
+                    <span>Auto Schedule</span>
+                </div>
+                <div class="floating-badge badge-3">
+                    <i class="fas fa-microchip"></i>
+                    <span>TOF Sensor</span>
+                </div>
+            </div>
+        </div>
+        <div class="hero-wave">
+            <svg viewBox="0 0 1440 120" preserveAspectRatio="none">
+                <path d="M0,64L80,69.3C160,75,320,85,480,80C640,75,800,53,960,48C1120,43,1280,53,1360,58.7L1440,64L1440,120L1360,120C1280,120,1120,120,960,120C800,120,640,120,480,120C320,120,160,120,80,120L0,120Z"></path>
+            </svg>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="features">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Features</span>
+                <h2>Why Choose <span class="gradient-text">SmartMed</span>?</h2>
+                <p>A complete medication management solution combining hardware and software innovation</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <h3>Scheduled Dispensing</h3>
+                    <p>Set multiple medication schedules through the app. Never forget a dose with automatic alarms and reminders.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-bell"></i>
+                    </div>
+                    <h3>Smart Alarms</h3>
+                    <p>Customizable alarm patterns (Standard, Gentle, Urgent, Melody) ensure you're alerted in your preferred way.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-eye"></i>
+                    </div>
+                    <h3>Auto-Calibrating TOF Sensor</h3>
+                    <p>VL53L0X Time-of-Flight sensor automatically detects when medicine is taken. Alarm stops when drawer opens and closes.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-wifi"></i>
+                    </div>
+                    <h3>100% Offline</h3>
+                    <p>Works completely offline via WiFi Direct. No internet, no cloud, no subscriptions - all data stays local and private.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-mobile-alt"></i>
+                    </div>
+                    <h3>Mobile App Control</h3>
+                    <p>Full-featured React Native app for Android. Manage schedules, dispense manually, customize settings - all from your phone.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-cog"></i>
+                    </div>
+                    <h3>Servo-Based Mechanism</h3>
+                    <p>Reliable 3-slot rotating dispenser at 45° intervals. Simple, precise, and easy to refill with pills.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Hardware Section -->
+    <section id="hardware" class="hardware">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Hardware</span>
+                <h2>Built with <span class="gradient-text">Accessible Components</span></h2>
+                <p>Low-cost, locally available materials for easy replication</p>
+            </div>
+            <div class="hardware-content">
+                <div class="hardware-diagram">
+                    <div class="diagram-container">
+                        <div class="component esp32">
+                            <i class="fas fa-microchip"></i>
+                            <span>ESP32</span>
+                        </div>
+                        <div class="component servo">
+                            <i class="fas fa-sync-alt"></i>
+                            <span>Servo</span>
+                        </div>
+                        <div class="component buzzer">
+                            <i class="fas fa-volume-up"></i>
+                            <span>Buzzer</span>
+                        </div>
+                        <div class="component sensor">
+                            <i class="fas fa-eye"></i>
+                            <span>VL53L0X</span>
+                        </div>
+                        <div class="component button">
+                            <i class="fas fa-hand-pointer"></i>
+                            <span>Button</span>
+                        </div>
+                        <div class="connection-lines"></div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- App Section -->
+    <section id="app" class="app-section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Mobile App</span>
+                <h2>Control Everything from <span class="gradient-text">Your Phone</span></h2>
+                <p>Intuitive React Native app with real-time device communication</p>
+            </div>
+            <div class="app-showcase">
+                <div class="app-features-list">
+                    <div class="app-feature">
+                        <div class="app-feature-icon">
+                            <i class="fas fa-calendar-alt"></i>
+                        </div>
+                        <div class="app-feature-content">
+                            <h4>Schedule Management</h4>
+                            <p>Add, edit, toggle, and delete medication schedules with ease. Set specific times and medication names.</p>
+                        </div>
+                    </div>
+                    <div class="app-feature">
+                        <div class="app-feature-icon">
+                            <i class="fas fa-hand-pointer"></i>
+                        </div>
+                        <div class="app-feature-content">
+                            <h4>Manual Dispensing</h4>
+                            <p>Dispense pills on-demand with a single tap. Perfect for as-needed medications.</p>
+                        </div>
+                    </div>
+                    <div class="app-feature">
+                        <div class="app-feature-icon">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <div class="app-feature-content">
+                            <h4>Real-time Status</h4>
+                            <p>Monitor device status, current slot, TOF sensor readings, and alarm state in real-time.</p>
+                        </div>
+                    </div>
+                    <div class="app-feature">
+                        <div class="app-feature-icon">
+                            <i class="fas fa-sliders-h"></i>
+                        </div>
+                        <div class="app-feature-content">
+                            <h4>Customization</h4>
+                            <p>Adjust alarm duration (10-60 seconds), choose alarm patterns, and configure device settings.</p>
+                        </div>
+                    </div>
+                    <div class="app-feature">
+                        <div class="app-feature-icon">
+                            <i class="fas fa-sync"></i>
+                        </div>
+                        <div class="app-feature-content">
+                            <h4>Auto Time Sync</h4>
+                            <p>Device time automatically syncs with your phone for accurate scheduling.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="app-screens">
+                    <div class="screen-stack">
+                        <div class="screen screen-1">
+                            <div class="screen-header">Home</div>
+                            <div class="screen-content">
+                                <div class="mini-status"></div>
+                                <div class="mini-card"></div>
+                                <div class="mini-card"></div>
+                            </div>
+                        </div>
+                        <div class="screen screen-2">
+                            <div class="screen-header">Schedule</div>
+                            <div class="screen-content">
+                                <div class="mini-list"></div>
+                                <div class="mini-list"></div>
+                                <div class="mini-list"></div>
+                            </div>
+                        </div>
+                        <div class="screen screen-3">
+                            <div class="screen-header">Settings</div>
+                            <div class="screen-content">
+                                <div class="mini-toggle"></div>
+                                <div class="mini-toggle"></div>
+                                <div class="mini-toggle"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works -->
+    <section class="how-it-works">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">How It Works</span>
+                <h2>Simple <span class="gradient-text">3-Step</span> Process</h2>
+            </div>
+            <div class="steps">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <div class="step-icon">
+                        <i class="fas fa-wifi"></i>
+                    </div>
+                    <h3>Connect</h3>
+                    <p>Connect your phone to SmartMed's WiFi network (SmartMed_Device) and open the app.</p>
+                </div>
+                <div class="step-arrow">
+                    <i class="fas fa-arrow-right"></i>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <div class="step-icon">
+                        <i class="fas fa-calendar-plus"></i>
+                    </div>
+                    <h3>Schedule</h3>
+                    <p>Add your medication schedules with times and names. Fill the dispenser with pills.</p>
+                </div>
+                <div class="step-arrow">
+                    <i class="fas fa-arrow-right"></i>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <div class="step-icon">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    <h3>Receive</h3>
+                    <p>When it's time, the alarm sounds and pill dispenses. Open the drawer to stop the alarm.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Team Section -->
+    <section id="team" class="team">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Our Team</span>
+                <h2>Meet the <span class="gradient-text">Researchers</span></h2>
+                <p>Grade 10-11 students dedicated to solving real-world problems through technology</p>
+            </div>
+            <div class="team-grid">
+                <div class="team-card">
+                    <img src="images/team/Ana%20Andrea%20A.%20Moreno.jpg" alt="Ana Andrea A. Moreno" class="team-photo">
+                    <h4>Ana Andrea A. Moreno</h4>
+                    <p class="team-role">Researcher</p>
+                </div>
+                <div class="team-card">
+                    <img src="images/team/Carl%20Khen%20To%C3%B1acao.jpg" alt="Carl Khen Toñacao" class="team-photo">
+                    <h4>Carl Khen Toñacao</h4>
+                    <p class="team-role">Researcher</p>
+                </div>
+                <div class="team-card">
+                    <img src="images/team/Carlo%20Andrei%20A.%20Caluya.jpg" alt="Carlo Andrei A. Caluya" class="team-photo">
+                    <h4>Carlo Andrei A. Caluya</h4>
+                    <p class="team-role">Researcher</p>
+                </div>
+                <div class="team-card">
+                    <img src="images/team/Gabriel%20Paradero.jpg" alt="Gabriel Paradero" class="team-photo">
+                    <h4>Gabriel Paradero</h4>
+                    <p class="team-role">Researcher</p>
+                </div>
+                <div class="team-card">
+                    <img src="images/team/Kristner%20Kylle%20S.%20Cuaycong.jpg" alt="Kristner Kylle S. Cuaycong" class="team-photo">
+                    <h4>Kristner Kylle S. Cuaycong</h4>
+                    <p class="team-role">Researcher</p>
+                </div>
+                <div class="team-card">
+                    <img src="images/team/Lil%20Princess%20D.%20Lagat.jpg" alt="Lil Princess D. Lagat" class="team-photo">
+                    <h4>Lil Princess D. Lagat</h4>
+                    <p class="team-role">Researcher</p>
+                </div>
+                <div class="team-card">
+                    <img src="images/team/Princess%20Almerah%20S.%20Tahir.jpg" alt="Princess Almerah S. Tahir" class="team-photo">
+                    <h4>Princess Almerah S. Tahir</h4>
+                    <p class="team-role">Researcher</p>
+                </div>
+                <div class="team-card">
+                    <img src="images/team/Samara%20Franzien%20D.%20Tabacon.jpg" alt="Samara Franzien D. Tabacon" class="team-photo">
+                    <h4>Samara Franzien D. Tabacon</h4>
+                    <p class="team-role">Researcher</p>
+                </div>
+                <div class="team-card">
+                    <img src="images/team/Sunshine%20L.%20Nerio.jpg" alt="Sunshine L. Nerio" class="team-photo">
+                    <h4>Sunshine L. Nerio</h4>
+                    <p class="team-role">Researcher</p>
+                </div>
+                <div class="team-card">
+                    <img src="images/team/Zawerah%20Kate%20T.%20Gumbila.jpg" alt="Zawerah Kate T. Gumbila" class="team-photo">
+                    <h4>Zawerah Kate T. Gumbila</h4>
+                    <p class="team-role">Researcher</p>
+                </div>
+            </div>
+            <div class="advisor-section">
+                <h3>Research Adviser</h3>
+                <div class="advisor-card">
+                    <img src="images/team/Sir%20Jim%20Boy%20U.%20Daproza.png" alt="Sir Jim Boy U. Daproza" class="advisor-photo">
+                    <div class="advisor-info">
+                        <h4>Sir Jim Boy U. Daproza</h4>
+                        <p>Research Adviser</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Download Section -->
+    <section id="download" class="download">
+        <div class="container">
+            <div class="download-content">
+                <div class="download-info">
+                    <span class="section-tag light">Download</span>
+                    <h2>Get SmartMed App</h2>
+                    <p>Download the Android app and start managing your medication schedules today. Completely free and open-source!</p>
+                    <div class="download-features">
+                        <div class="download-feature">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Free & Open Source</span>
+                        </div>
+                        <div class="download-feature">
+                            <i class="fas fa-check-circle"></i>
+                            <span>No Ads or In-App Purchases</span>
+                        </div>
+                        <div class="download-feature">
+                            <i class="fas fa-check-circle"></i>
+                            <span>No Internet Required</span>
+                        </div>
+                        <div class="download-feature">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Privacy Focused</span>
+                        </div>
+                    </div>
+                    <div class="download-buttons">
+                        <a href="SmartMed.apk" class="btn btn-white btn-lg download-btn">
+                            <i class="fab fa-android"></i>
+                            <div class="btn-text">
+                                <span class="btn-small">Download for</span>
+                                <span class="btn-big">Android</span>
+                            </div>
+                        </a>
+                        <a href="https://github.com/smartmed" class="btn btn-outline-white btn-lg" target="_blank">
+                            <i class="fab fa-github"></i>
+                            <div class="btn-text">
+                                <span class="btn-small">View on</span>
+                                <span class="btn-big">GitHub</span>
+                            </div>
+                        </a>
+                    </div>
+                    <p class="download-note">
+                        <i class="fas fa-info-circle"></i>
+                        Requires Android 8.0 or higher. APK size: ~25MB
+                    </p>
+                </div>
+                <div class="download-graphic">
+                    <div class="qr-code">
+                        <div class="qr-placeholder">
+                            <i class="fas fa-qrcode"></i>
+                            <span>Scan to Download</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <a href="#" class="logo">
+                        <div class="logo-icon">
+                            <i class="fas fa-pills"></i>
+                        </div>
+                        <span>SmartMed</span>
+                    </a>
+                    <p>An IoT-based automated pill dispenser designed to help patients manage their medication schedules.</p>
+                </div>
+                <div class="footer-links">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#features">Features</a></li>
+                        <li><a href="#hardware">Hardware</a></li>
+                        <li><a href="#app">Mobile App</a></li>
+                        <li><a href="#team">Team</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>Resources</h4>
+                    <ul>
+                        <li><a href="#">Documentation</a></li>
+                        <li><a href="#">Research Paper</a></li>
+                        <li><a href="#">Build Guide</a></li>
+                        <li><a href="#">Troubleshooting</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>Project</h4>
+                    <ul>
+                        <li><a href="#">GitHub Repository</a></li>
+                        <li><a href="#">License (MIT)</a></li>
+                        <li><a href="#">Contributing</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 SmartMed. A Grade 10-11 Research Project.</p>
+                <p>Built with <i class="fas fa-heart" style="color: #FF3B30;"></i> for better healthcare</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu">
+        <ul class="mobile-nav-links">
+            <li><a href="#features">Features</a></li>
+            <li><a href="#hardware">Hardware</a></li>
+            <li><a href="#app">App</a></li>
+            <li><a href="#team">Team</a></li>
+            <li><a href="#download" class="btn btn-primary">Download</a></li>
+        </ul>
+    </div>
+    <div class="mobile-menu-overlay"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>

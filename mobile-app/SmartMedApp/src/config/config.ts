@@ -7,13 +7,13 @@ export const API_CONFIG = {
   
   // Endpoints
   ENDPOINTS: {
-    STATUS: '/status',
-    SCHEDULES: '/schedules',
-    DISPENSE: '/dispense',
-    TEST: '/test',
-    BATTERY: '/battery',
-    PING: '/ping',
-    INFO: '/info',
+    STATUS: '/api/status',
+    SCHEDULES: '/api/schedules',
+    DISPENSE: '/api/dispense',
+    TEST: '/api/test',
+    BATTERY: '/api/battery',
+    PING: '/api/health',
+    INFO: '/api/device/info',
   },
   
   // Timeout and retry settings
@@ -25,8 +25,8 @@ export const API_CONFIG = {
 };
 
 export const BLE_CONFIG = {
-  SERVICE_UUID: '4fafc201-1fb5-459e-8fcc-c5c9c331914b',
-  CHARACTERISTIC_UUID: 'beb5483e-36e1-4688-b7f5-ea07361b26a8',
+  SERVICE_UUID: '0000ffe0-0000-1000-8000-00805f9b34fb',
+  CHARACTERISTIC_UUID: '0000ffe1-0000-1000-8000-00805f9b34fb',
   DEVICE_NAME: 'SmartMed',
   DEVICE_NAME_PATTERNS: ['SmartMed', 'ESP32', 'smartmed'], // Match variations
   SCAN_TIMEOUT: 15000, // Increased for better device discovery
@@ -38,6 +38,6 @@ export const BLE_CONFIG = {
 };
 
 export const WIFI_CONFIG = {
-  SSID: 'SmartMed-Dispenser',
-  PASSWORD: 'smartmed2025',
+  SSID: 'SmartMed_Device',
+  PASSWORD: 'smartmed123',
 };

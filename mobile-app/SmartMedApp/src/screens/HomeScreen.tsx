@@ -7,6 +7,7 @@ import {
   RefreshControl,
   ScrollView,
   Animated,
+  Alert,
 } from 'react-native';
 import Icon from 'react-native-vector-icons/MaterialIcons';
 import LinearGradient from 'react-native-linear-gradient';
@@ -59,24 +60,47 @@ const HomeScreen = ({navigation}: any) => {
     await refreshDevice(true);
   };
 
-  const handleManualDispense = async () => {
+  const handleManualDispense = () => {
+    Alert.alert(
+      'Manual Dispense',
+      'Select which medicine slot to dispense:',
+      [
+        {
+          text: 'Slot 1 (Medicine 1)',
+          onPress: () => dispenseSlot(1),
+        },
+        {
+          text: 'Slot 2 (Medicine 2)',
+          onPress: () => dispenseSlot(2),
+        },
+        {
+          text: 'Cancel',
+          style: 'cancel',
+        },
+      ],
+    );
+  };
+
+  const dispenseSlot = async (slot: number) => {
     try {
-      await DeviceService.manualDispense();
-      showToast.success('Manual dispensing started');
+      await DeviceService.manualDispense(slot);
+      showToast.success(`Slot ${slot} dispensing started`);
       setTimeout(() => refreshDevice(true), 1000);
     } catch (error) {
       showToast.error('Failed to dispense medication');
     }
   };
 
-  const getStateText = (state: number) => {
-    const states = ['Idle', 'Alarm Triggered', 'Waiting for Hand', 'Dispensing', 'Pill Dropped', 'Error'];
-    return states[state] || 'Unknown';
+  const getStateText = (state: number, alarmActive?: boolean) => {
+    if (alarmActive) return 'Alarm Active!';
+    const states = ['Idle', 'Alarm Active!', 'Waiting', 'Dispensing', 'Complete', 'Error'];
+    return states[state] || 'Idle';
   };
 
-  const getStateColor = (state: number) => {
+  const getStateColor = (state: number, alarmActive?: boolean) => {
+    if (alarmActive) return '#FF9800';
     const colors = ['#4CAF50', '#FF9800', '#2196F3', '#9C27B0', '#4CAF50', '#F44336'];
-    return colors[state] || '#666';
+    return colors[state] || '#4CAF50';
   };
 
   const getBatteryColor = (percentage: number) => {
@@ -145,21 +169,54 @@ const HomeScreen = ({navigation}: any) => {
           <View style={styles.tableContainer}>
             <StatusRow 
               label="State" 
-              value={connected && deviceStatus ? getStateText(deviceStatus.state) : 'Offline'}
+              value={connected && deviceStatus ? getStateText(deviceStatus.state, deviceStatus.alarmActive) : 'Offline'}
               icon="power-settings-new"
-              color={connected && deviceStatus ? getStateColor(deviceStatus.state) : '#999'}
+              color={connected && deviceStatus ? getStateColor(deviceStatus.state, deviceStatus.alarmActive) : '#999'}
             />
             <StatusRow 
-              label="Current Slot" 
-              value={connected && deviceStatus ? `${deviceStatus.currentSlot + 1} / 6` : '- / -'}
-              icon="inventory-2"
+              label="Medicine Slots" 
+              value={connected ? 'Slot 1 & Slot 2' : '- / -'}
+              icon="medication"
               color={connected ? '#333' : '#999'}
             />
             <StatusRow 
               label="Alarm" 
-              value={connected && deviceStatus ? (deviceStatus.alarmActive ? 'Active' : 'Inactive') : 'Offline'}
+              value={connected && deviceStatus ? (deviceStatus.alarmActive ? '🔔 RINGING!' : 'Silent') : 'Offline'}
               icon={connected && deviceStatus && deviceStatus.alarmActive ? "notifications-active" : "notifications-off"}
               color={connected && deviceStatus ? (deviceStatus.alarmActive ? '#FF9800' : '#4CAF50') : '#999'}
+            />
+            <StatusRow 
+              label="TOF Sensor" 
+              value={connected && deviceStatus ? (deviceStatus.tofSensorReady ? (deviceStatus.medicineTakenByTOF ? '✅ Medicine Taken' : `${deviceStatus.tofDistance || 0}mm`) : 'Not Ready') : 'Offline'}
+              icon="sensors"
+              color={connected && deviceStatus ? (deviceStatus.medicineTakenByTOF ? '#4CAF50' : (deviceStatus.tofSensorReady ? '#2196F3' : '#999')) : '#999'}
+            />
+            {connected && deviceStatus && !deviceStatus.tofSensorReady && (
+              <TouchableOpacity
+                style={styles.retrySensorButton}
+                onPress={async () => {
+                  try {
+                    showToast('Reinitializing TOF sensor...', 'info');
+                    const result = await DeviceService.reinitSensor();
+                    if (result?.sensorReady) {
+                      showToast('TOF sensor initialized!', 'success');
+                      await refreshDevice(true);
+                    } else {
+                      showToast('Sensor not detected. Check wiring.', 'error');
+                    }
+                  } catch (e) {
+                    showToast('Failed to reinit sensor', 'error');
+                  }
+                }}>
+                <Icon name="refresh" size={16} color="#2196F3" />
+                <Text style={styles.retrySensorText}>Retry Sensor</Text>
+              </TouchableOpacity>
+            )}
+            <StatusRow 
+              label="Device Time" 
+              value={connected && deviceStatus ? deviceStatus.time : '--:--'}
+              icon="access-time"
+              color={connected ? '#333' : '#999'}
             />
             <StatusRow 
               label="Schedules" 
@@ -366,6 +423,21 @@ const styles = StyleSheet.create({
     borderRadius: 12,
     overflow: 'hidden',
     elevation: 2,
+  },
+  retrySensorButton: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    paddingVertical: 6,
+    paddingHorizontal: 12,
+    marginTop: -4,
+    marginBottom: 8,
+    gap: 4,
+  },
+  retrySensorText: {
+    fontSize: 12,
+    fontWeight: '600',
+    color: '#2196F3',
   },
   connectButtonGradient: {
     flexDirection: 'row',

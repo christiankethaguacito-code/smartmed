@@ -1,0 +1,993 @@
+<html xmlns:o="urn:schemas-microsoft-com:office:office"
+xmlns:w="urn:schemas-microsoft-com:office:word"
+xmlns="http://www.w3.org/TR/REC-html40">
+<head>
+<meta charset="UTF-8">
+<title>SmartMed Research Paper</title>
+<style>
+@page {
+    size: 8.5in 11in;
+    margin: 1in;
+}
+body {
+    font-family: "Times New Roman", Times, serif;
+    font-size: 12pt;
+    line-height: 2;
+    text-align: justify;
+}
+h1 {
+    font-size: 16pt;
+    font-weight: bold;
+    text-align: center;
+    margin-top: 24pt;
+    margin-bottom: 12pt;
+}
+h2 {
+    font-size: 14pt;
+    font-weight: bold;
+    margin-top: 18pt;
+    margin-bottom: 6pt;
+}
+h3 {
+    font-size: 12pt;
+    font-weight: bold;
+    margin-top: 12pt;
+    margin-bottom: 6pt;
+}
+h4 {
+    font-size: 12pt;
+    font-weight: bold;
+    font-style: italic;
+    margin-top: 12pt;
+    margin-bottom: 6pt;
+}
+p {
+    text-indent: 0.5in;
+    margin-bottom: 0pt;
+    margin-top: 0pt;
+}
+p.no-indent {
+    text-indent: 0;
+}
+table {
+    border-collapse: collapse;
+    width: 100%;
+    margin: 12pt 0;
+}
+th, td {
+    border: 1px solid black;
+    padding: 6pt;
+    text-align: left;
+}
+th {
+    background-color: #f0f0f0;
+    font-weight: bold;
+}
+.title-page {
+    text-align: center;
+    margin-top: 3in;
+}
+.title-page h1 {
+    font-size: 18pt;
+    line-height: 1.5;
+}
+.center {
+    text-align: center;
+}
+.references p {
+    text-indent: -0.5in;
+    padding-left: 0.5in;
+}
+pre {
+    font-family: "Courier New", monospace;
+    font-size: 10pt;
+    background-color: #f5f5f5;
+    padding: 12pt;
+    border: 1px solid #ddd;
+    white-space: pre-wrap;
+    line-height: 1.2;
+}
+</style>
+</head>
+<body>
+
+<div class="title-page">
+<h1>SmartMed: An IoT-Based Automated Medication Dispensing System with Mobile Application</h1>
+<br><br><br>
+<p class="no-indent" style="text-align: center;">A Research Paper<br>
+Presented to the Faculty<br><br><br>
+In Partial Fulfillment<br>
+of the Requirements for the Degree<br><br><br>
+2026</p>
+</div>
+
+<p style="page-break-before: always;"></p>
+
+<h1>CHAPTER 1<br>INTRODUCTION</h1>
+
+<h2>1.1 Background of the Study</h2>
+
+<p>Medication non-adherence is a significant global health concern that affects millions of patients worldwide, particularly the elderly and those with chronic conditions requiring complex medication regimens. According to the World Health Organization (WHO), approximately 50% of patients with chronic diseases fail to take their medications as prescribed, leading to increased hospitalizations, disease progression, and healthcare costs estimated at $300 billion annually in the United States alone.</p>
+
+<p>The elderly population faces unique challenges in medication management, including cognitive decline, visual impairments, and the complexity of managing multiple medications simultaneously. Traditional pill organizers, while helpful, lack the ability to provide timely reminders and cannot track whether medication has actually been dispensed or taken.</p>
+
+<p>The emergence of Internet of Things (IoT) technology has opened new possibilities for healthcare solutions, enabling the development of smart devices that can automate tasks, provide real-time monitoring, and facilitate communication between patients, caregivers, and healthcare providers. The integration of microcontrollers, wireless connectivity, and mobile applications presents an opportunity to address medication adherence challenges through innovative technological solutions.</p>
+
+<p>This study aims to develop SmartMed, an IoT-based automated medication dispensing system that combines hardware automation with a user-friendly mobile application to improve medication adherence and provide peace of mind for patients and their caregivers.</p>
+
+<h2>1.2 Statement of the Problem</h2>
+
+<p>Despite the availability of various medication reminder systems in the market, several gaps persist in addressing the comprehensive needs of patients requiring medication management assistance:</p>
+
+<p class="no-indent" style="margin-left: 0.5in; text-indent: 0;"><b>1. Lack of Automation:</b> Most existing solutions rely solely on alarms and reminders without physical dispensing mechanisms, leaving patients responsible for manually selecting the correct medication.</p>
+
+<p class="no-indent" style="margin-left: 0.5in; text-indent: 0;"><b>2. Limited Customization:</b> Current systems often offer fixed alarm durations and notification patterns that may not suit individual patient preferences or hearing capabilities.</p>
+
+<p class="no-indent" style="margin-left: 0.5in; text-indent: 0;"><b>3. Poor Connectivity:</b> Many devices operate in isolation without mobile connectivity, preventing caregivers from remotely monitoring medication schedules and adherence.</p>
+
+<p class="no-indent" style="margin-left: 0.5in; text-indent: 0;"><b>4. Complex User Interfaces:</b> Existing solutions frequently feature complicated setup processes that are difficult for elderly users to navigate independently.</p>
+
+<p class="no-indent" style="margin-left: 0.5in; text-indent: 0;"><b>5. High Cost:</b> Commercial automated dispensing systems are often prohibitively expensive, limiting accessibility for many patients who could benefit from such technology.</p>
+
+<p>This study seeks to address these problems by developing an affordable, user-friendly, and fully automated medication dispensing system with comprehensive mobile application support.</p>
+
+<h2>1.3 Objectives of the Study</h2>
+
+<h3>1.3.1 General Objective</h3>
+
+<p>To design and develop an IoT-based automated medication dispensing system (SmartMed) integrated with a mobile application that improves medication adherence through scheduled dispensing, customizable alarms, and real-time monitoring capabilities.</p>
+
+<h3>1.3.2 Specific Objectives</h3>
+
+<p class="no-indent" style="margin-left: 0.5in; text-indent: 0;">1. To design and fabricate a servo-controlled medication dispensing mechanism capable of storing and dispensing medications according to programmed schedules.</p>
+
+<p class="no-indent" style="margin-left: 0.5in; text-indent: 0;">2. To develop ESP32-based firmware that manages medication schedules, controls dispensing operations, and provides WiFi connectivity for mobile application communication.</p>
+
+<p class="no-indent" style="margin-left: 0.5in; text-indent: 0;">3. To create a cross-platform mobile application that enables users to:</p>
+<p class="no-indent" style="margin-left: 1in; text-indent: 0;">a. Add, edit, and delete medication schedules</p>
+<p class="no-indent" style="margin-left: 1in; text-indent: 0;">b. Customize alarm duration and beep patterns</p>
+<p class="no-indent" style="margin-left: 1in; text-indent: 0;">c. Monitor device status in real-time</p>
+<p class="no-indent" style="margin-left: 1in; text-indent: 0;">d. Test device functionality remotely</p>
+
+<p class="no-indent" style="margin-left: 0.5in; text-indent: 0;">4. To implement persistent data storage on the microcontroller to retain schedules and settings even during power interruptions.</p>
+
+<p class="no-indent" style="margin-left: 0.5in; text-indent: 0;">5. To evaluate the system's functionality, reliability, and user acceptance through testing and validation procedures.</p>
+
+<h2>1.4 Scope and Limitations</h2>
+
+<h3>1.4.1 Scope</h3>
+
+<p>The SmartMed system encompasses the following:</p>
+
+<p><b>Hardware Components:</b></p>
+<p class="no-indent" style="margin-left: 0.5in;">• ESP32 microcontroller as the main processing unit</p>
+<p class="no-indent" style="margin-left: 0.5in;">• Servo motor for rotating the medication disk</p>
+<p class="no-indent" style="margin-left: 0.5in;">• 5-slot medication compartment design</p>
+<p class="no-indent" style="margin-left: 0.5in;">• Piezoelectric buzzer for audio alerts</p>
+<p class="no-indent" style="margin-left: 0.5in;">• LED indicator for visual feedback</p>
+<p class="no-indent" style="margin-left: 0.5in;">• Physical button for medication acknowledgment</p>
+
+<p><b>Software Components:</b></p>
+<p class="no-indent" style="margin-left: 0.5in;">• ESP32 firmware written in C++ using Arduino framework</p>
+<p class="no-indent" style="margin-left: 0.5in;">• RESTful HTTP API for device-application communication</p>
+<p class="no-indent" style="margin-left: 0.5in;">• React Native mobile application for Android devices</p>
+<p class="no-indent" style="margin-left: 0.5in;">• Persistent storage using ESP32's Non-Volatile Storage (NVS)</p>
+
+<p><b>Functional Features:</b></p>
+<p class="no-indent" style="margin-left: 0.5in;">• Multiple medication schedule management (up to 10 schedules)</p>
+<p class="no-indent" style="margin-left: 0.5in;">• Configurable alarm duration (10-60 seconds)</p>
+<p class="no-indent" style="margin-left: 0.5in;">• Four selectable alarm patterns (Standard, Gentle, Urgent, Melody)</p>
+<p class="no-indent" style="margin-left: 0.5in;">• Automatic slot rotation with home position reset</p>
+<p class="no-indent" style="margin-left: 0.5in;">• Real-time device status monitoring</p>
+<p class="no-indent" style="margin-left: 0.5in;">• WiFi Access Point mode for direct device connection</p>
+
+<h3>1.4.2 Limitations</h3>
+
+<p class="no-indent" style="margin-left: 0.5in; text-indent: 0;">1. The system supports a maximum of 5 medication slots per dispensing cycle, requiring manual refilling after all slots are dispensed.</p>
+
+<p class="no-indent" style="margin-left: 0.5in; text-indent: 0;">2. The mobile application is currently optimized for Android devices only.</p>
+
+<p class="no-indent" style="margin-left: 0.5in; text-indent: 0;">3. The system operates in WiFi Access Point mode, requiring the user's mobile device to disconnect from their primary network during use.</p>
+
+<p class="no-indent" style="margin-left: 0.5in; text-indent: 0;">4. The device does not include medication identification or verification features.</p>
+
+<p class="no-indent" style="margin-left: 0.5in; text-indent: 0;">5. The system does not integrate with electronic health records or pharmacy systems.</p>
+
+<p class="no-indent" style="margin-left: 0.5in; text-indent: 0;">6. Power supply is dependent on continuous USB connection; no battery backup is included in the current design.</p>
+
+<h2>1.5 Significance of the Study</h2>
+
+<p>The development of the SmartMed system holds significant value for various stakeholders:</p>
+
+<p><b>For Patients:</b> The system provides an affordable and easy-to-use solution for medication management, reducing the cognitive burden of remembering medication times and doses. The customizable alarm features accommodate individual hearing preferences and attention needs.</p>
+
+<p><b>For Caregivers and Family Members:</b> The mobile application enables remote monitoring of medication schedules, providing peace of mind and the ability to verify that medications are being dispensed as scheduled without physical presence.</p>
+
+<p><b>For Healthcare Providers:</b> Improved medication adherence can lead to better treatment outcomes, reduced hospital readmissions, and more effective management of chronic conditions.</p>
+
+<p><b>For Researchers and Developers:</b> This study contributes to the body of knowledge on IoT applications in healthcare, providing a reference design for affordable medication management systems that can be replicated or enhanced by future researchers.</p>
+
+<p><b>For the Academic Community:</b> The project demonstrates the practical application of embedded systems, mobile development, and IoT concepts in solving real-world healthcare challenges.</p>
+
+<h2>1.6 Definition of Terms</h2>
+
+<p><b>ESP32</b> – A low-cost, low-power system-on-chip microcontroller with integrated WiFi and Bluetooth capabilities, widely used in IoT applications.</p>
+
+<p><b>Firmware</b> – Permanent software programmed into the microcontroller that controls hardware operations and communication protocols.</p>
+
+<p><b>IoT (Internet of Things)</b> – A network of physical devices embedded with sensors, software, and connectivity enabling data exchange and remote control.</p>
+
+<p><b>Medication Adherence</b> – The extent to which patients take medications as prescribed by their healthcare providers.</p>
+
+<p><b>NVS (Non-Volatile Storage)</b> – A storage mechanism in ESP32 that retains data even when power is removed.</p>
+
+<p><b>REST API (Representational State Transfer Application Programming Interface)</b> – A software architectural style for creating web services that allow systems to communicate over HTTP.</p>
+
+<p><b>React Native</b> – A JavaScript framework for building native mobile applications for iOS and Android platforms.</p>
+
+<p><b>Servo Motor</b> – A rotary actuator that allows precise control of angular position, commonly used in robotics and automation.</p>
+
+<p><b>WiFi Access Point (AP) Mode</b> – A configuration where a device creates its own wireless network, allowing other devices to connect directly to it.</p>
+
+<p style="page-break-before: always;"></p>
+
+<h1>CHAPTER 2<br>REVIEW OF RELATED LITERATURE</h1>
+
+<h2>2.1 Introduction</h2>
+
+<p>This chapter presents a comprehensive review of existing literature, studies, and technologies relevant to the development of automated medication dispensing systems. The review covers theoretical foundations, related studies, existing systems, and the technologies employed in the SmartMed project.</p>
+
+<h2>2.2 Theoretical Framework</h2>
+
+<h3>2.2.1 Medication Adherence Theory</h3>
+
+<p>Medication adherence, also known as compliance, refers to the degree to which patients correctly follow medical advice regarding timing, dosage, and frequency of medication intake (Osterberg & Blaschke, 2005). The WHO identifies five dimensions affecting adherence: social and economic factors, healthcare system factors, condition-related factors, therapy-related factors, and patient-related factors.</p>
+
+<p>The Health Belief Model (HBM), developed by Rosenstock (1966), suggests that health-related behaviors are influenced by perceived susceptibility, perceived severity, perceived benefits, perceived barriers, cues to action, and self-efficacy. Technological interventions like automated dispensers serve as external cues to action and reduce perceived barriers by simplifying the medication-taking process.</p>
+
+<h3>2.2.2 Internet of Things in Healthcare</h3>
+
+<p>The Internet of Things represents a paradigm shift in computing, enabling everyday objects to collect and exchange data through embedded sensors and network connectivity (Atzori et al., 2010). In healthcare, IoT applications range from remote patient monitoring to smart medical devices that automate clinical processes.</p>
+
+<p>According to Dimitrov (2016), IoT in healthcare offers benefits including continuous monitoring, preventive care, reduced costs, and improved patient engagement. The integration of microcontrollers with wireless communication protocols enables the development of smart health devices that can operate autonomously while remaining connected to broader healthcare ecosystems.</p>
+
+<h3>2.2.3 Embedded Systems Design</h3>
+
+<p>Embedded systems are specialized computing systems designed to perform dedicated functions within larger mechanical or electrical systems (Lee & Seshia, 2017). The design of embedded systems for healthcare applications requires consideration of reliability, real-time performance, power efficiency, and user safety.</p>
+
+<p>The ESP32 microcontroller, developed by Espressif Systems, has emerged as a popular platform for IoT applications due to its dual-core processor, integrated WiFi and Bluetooth, and extensive peripheral support (Espressif Systems, 2023). Its low power consumption and affordable price point make it suitable for consumer healthcare devices.</p>
+
+<h2>2.3 Review of Related Studies</h2>
+
+<h3>2.3.1 Automated Medication Dispensing Systems</h3>
+
+<p>Aldeer et al. (2018) conducted a comprehensive survey of smart pill dispensers and medication monitoring technologies. Their review identified key features of effective systems, including automated dispensing, reminder notifications, adherence tracking, and connectivity for remote monitoring. The study emphasized the importance of user-centered design in developing solutions for elderly populations.</p>
+
+<p>Mertens et al. (2018) developed an electronic medication management system for community-dwelling older adults. Their study demonstrated that automated dispensing systems could significantly improve medication adherence rates compared to traditional pill organizers. However, they noted that system complexity and technical difficulties remained barriers to adoption.</p>
+
+<p>Vasilescu et al. (2020) designed an IoT-based smart pill dispenser using Arduino and GSM communication. Their system featured scheduled dispensing with SMS notifications to caregivers. While effective, the reliance on cellular communication increased operating costs and complexity compared to WiFi-based solutions.</p>
+
+<h3>2.3.2 Mobile Health Applications</h3>
+
+<p>Hamine et al. (2015) reviewed the effectiveness of mobile health (mHealth) interventions on chronic disease self-management. Their meta-analysis found that mobile applications significantly improved medication adherence, particularly when combined with reminder features and easy-to-use interfaces.</p>
+
+<p>Peng et al. (2016) examined the design considerations for medication reminder applications for elderly users. Key findings included the importance of large text, simple navigation, audio alerts with adjustable volume, and minimal steps required to complete tasks. These principles inform the user interface design of mobile applications intended for medication management.</p>
+
+<h3>2.3.3 ESP32-Based Healthcare Projects</h3>
+
+<p>Santos et al. (2019) developed an ESP32-based health monitoring system that collected vital signs and transmitted data to a cloud platform. Their work demonstrated the capability of ESP32 to handle multiple sensor inputs while maintaining reliable WiFi connectivity, validating its suitability for healthcare IoT applications.</p>
+
+<p>Kumar and Sharma (2021) implemented a smart medicine box using ESP32 with mobile application control. Their system featured compartmentalized storage with LED indicators and buzzer alarms. The study reported positive user feedback regarding ease of use and reliability, though they recommended additional features such as customizable alarm patterns.</p>
+
+<h2>2.4 Review of Existing Systems</h2>
+
+<h3>2.4.1 Commercial Products</h3>
+
+<p><b>Hero Automatic Pill Dispenser:</b> Hero is a commercial automatic pill dispenser that sorts, stores, and dispenses up to 10 different medications. The device connects to a mobile application for schedule management and adherence tracking. While comprehensive, Hero's price point (approximately $500 plus monthly subscription fees) limits accessibility for many potential users.</p>
+
+<p><b>MedMinder Pill Dispenser:</b> MedMinder offers a connected pill dispenser with cellular connectivity and caregiver alerts. The system features locked compartments to prevent accidental double-dosing. However, the proprietary hardware and subscription model create ongoing costs that may be prohibitive for some users.</p>
+
+<p><b>Philips Automated Medication Dispensing Service:</b> Philips provides an enterprise-level medication dispensing solution targeting healthcare facilities. While highly reliable and feature-rich, the system is designed for institutional use rather than home-based personal medication management.</p>
+
+<h3>2.4.2 Open-Source Projects</h3>
+
+<p>Several open-source medication dispenser projects exist on platforms such as GitHub and Instructables. These projects typically utilize Arduino or Raspberry Pi platforms with servo-controlled dispensing mechanisms. While providing accessible starting points for development, most lack comprehensive mobile application integration and persistent storage features.</p>
+
+<h2>2.5 Technology Review</h2>
+
+<h3>2.5.1 ESP32 Microcontroller</h3>
+
+<p>The ESP32 is a feature-rich microcontroller developed by Espressif Systems, offering:</p>
+<p class="no-indent" style="margin-left: 0.5in;">• Dual-core Xtensa LX6 processor operating at up to 240 MHz</p>
+<p class="no-indent" style="margin-left: 0.5in;">• 520 KB SRAM and support for external flash memory</p>
+<p class="no-indent" style="margin-left: 0.5in;">• Integrated 802.11 b/g/n WiFi and Bluetooth 4.2</p>
+<p class="no-indent" style="margin-left: 0.5in;">• Multiple GPIO pins supporting PWM, I2C, SPI, and UART interfaces</p>
+<p class="no-indent" style="margin-left: 0.5in;">• Non-volatile storage (NVS) for persistent data retention</p>
+<p class="no-indent" style="margin-left: 0.5in;">• Low power consumption suitable for battery-operated applications</p>
+
+<p>The ESP32's combination of processing power, connectivity, and peripheral support makes it an ideal platform for IoT healthcare devices (Maier et al., 2017).</p>
+
+<h3>2.5.2 Servo Motors in Medical Devices</h3>
+
+<p>Servo motors are widely used in medical device automation due to their precise position control and reliability. In medication dispensers, servo motors typically control rotary mechanisms that align medication compartments with dispensing openings (Chen et al., 2019).</p>
+
+<p>The SG90 servo motor, commonly used in hobbyist and prototype applications, offers:</p>
+<p class="no-indent" style="margin-left: 0.5in;">• 180-degree rotation range</p>
+<p class="no-indent" style="margin-left: 0.5in;">• Position accuracy within 1 degree</p>
+<p class="no-indent" style="margin-left: 0.5in;">• Lightweight construction (9g)</p>
+<p class="no-indent" style="margin-left: 0.5in;">• Operating voltage of 4.8-6V compatible with microcontroller logic levels</p>
+
+<h3>2.5.3 React Native Mobile Development</h3>
+
+<p>React Native, developed by Meta (formerly Facebook), enables the creation of native mobile applications using JavaScript and React paradigms. Key advantages include:</p>
+<p class="no-indent" style="margin-left: 0.5in;">• Cross-platform development for iOS and Android from a single codebase</p>
+<p class="no-indent" style="margin-left: 0.5in;">• Native performance through direct rendering to platform-specific UI components</p>
+<p class="no-indent" style="margin-left: 0.5in;">• Large ecosystem of third-party libraries and community support</p>
+<p class="no-indent" style="margin-left: 0.5in;">• Hot reloading for rapid development iteration</p>
+
+<p>For healthcare applications, React Native provides the accessibility features and responsive design capabilities necessary for creating user-friendly interfaces for diverse patient populations (Eisenman, 2016).</p>
+
+<h3>2.5.4 WiFi Direct Communication</h3>
+
+<p>WiFi Access Point mode enables direct communication between devices without requiring existing network infrastructure. This approach offers several advantages for medical devices:</p>
+<p class="no-indent" style="margin-left: 0.5in;">• Independence from home network availability or configuration</p>
+<p class="no-indent" style="margin-left: 0.5in;">• Simplified setup process for non-technical users</p>
+<p class="no-indent" style="margin-left: 0.5in;">• Consistent connection behavior regardless of environment</p>
+<p class="no-indent" style="margin-left: 0.5in;">• Enhanced privacy by keeping health data on a local network</p>
+
+<h2>2.6 Synthesis</h2>
+
+<p>The literature review reveals a clear need for affordable, user-friendly medication dispensing systems that combine automation with mobile connectivity. While commercial solutions offer comprehensive features, their high costs limit accessibility. Open-source projects provide starting points but often lack the polish and reliability needed for healthcare applications.</p>
+
+<p>The SmartMed system addresses these gaps by:</p>
+<p class="no-indent" style="margin-left: 0.5in;">1. Utilizing affordable, readily available components (ESP32, SG90 servo)</p>
+<p class="no-indent" style="margin-left: 0.5in;">2. Implementing comprehensive mobile application features for schedule management and monitoring</p>
+<p class="no-indent" style="margin-left: 0.5in;">3. Providing customizable alarm options to accommodate individual user needs</p>
+<p class="no-indent" style="margin-left: 0.5in;">4. Ensuring data persistence through non-volatile storage</p>
+<p class="no-indent" style="margin-left: 0.5in;">5. Simplifying connectivity through WiFi Access Point mode</p>
+
+<p>The combination of established technologies (ESP32, React Native, servo motors) with user-centered design principles positions SmartMed as a practical contribution to medication adherence technology.</p>
+
+<p style="page-break-before: always;"></p>
+
+<h1>CHAPTER 3<br>METHODOLOGY</h1>
+
+<h2>3.1 Introduction</h2>
+
+<p>This chapter presents the methodology employed in the design, development, and evaluation of the SmartMed automated medication dispensing system. The chapter covers the research design, system architecture, hardware design, software development, and testing procedures.</p>
+
+<h2>3.2 Research Design</h2>
+
+<p>This study employs a developmental research design, focusing on the systematic design, development, and evaluation of an innovative technological solution. The development process follows the iterative prototyping model, allowing for continuous refinement based on testing feedback.</p>
+
+<p>The methodology consists of the following phases:</p>
+<p class="no-indent" style="margin-left: 0.5in;">1. <b>Requirements Analysis:</b> Identification of functional and non-functional requirements through literature review and stakeholder analysis</p>
+<p class="no-indent" style="margin-left: 0.5in;">2. <b>System Design:</b> Architecture design for hardware and software components</p>
+<p class="no-indent" style="margin-left: 0.5in;">3. <b>Implementation:</b> Hardware fabrication and software development</p>
+<p class="no-indent" style="margin-left: 0.5in;">4. <b>Testing:</b> Functional testing, integration testing, and user acceptance evaluation</p>
+<p class="no-indent" style="margin-left: 0.5in;">5. <b>Documentation:</b> Technical documentation and research paper preparation</p>
+
+<h2>3.3 System Architecture</h2>
+
+<h3>3.3.1 Overall System Design</h3>
+
+<p>The SmartMed system consists of two primary components:</p>
+<p class="no-indent" style="margin-left: 0.5in;">1. <b>Hardware Unit:</b> The physical dispensing device containing the microcontroller, servo motor, buzzer, and medication compartments</p>
+<p class="no-indent" style="margin-left: 0.5in;">2. <b>Mobile Application:</b> Android application for schedule management, device control, and status monitoring</p>
+
+<p>Communication between components occurs via HTTP protocol over a WiFi connection established in Access Point mode by the ESP32.</p>
+
+<p class="center"><b>Figure 3.1: SmartMed System Architecture</b></p>
+
+<table style="width: 80%; margin: 0 auto; border: none;">
+<tr>
+<td style="text-align: center; border: 1px solid black; padding: 20pt;">
+<b>Mobile App</b><br>(React Native)<br>Schedule Management<br>Device Control<br>Status Monitoring
+</td>
+<td style="text-align: center; border: none; vertical-align: middle;">
+⟷<br>WiFi AP<br>192.168.4.1<br>HTTP REST API
+</td>
+<td style="text-align: center; border: 1px solid black; padding: 20pt;">
+<b>ESP32 Controller</b><br>Schedule Processing<br>Dispensing Control<br>Alarm Management<br><br>
+↓<br><br>
+Servo (GPIO18)<br>Buzzer (GPIO19)<br>LED (GPIO2)<br>Button (GPIO4)
+</td>
+</tr>
+</table>
+
+<h3>3.3.2 Communication Protocol</h3>
+
+<p>The system utilizes a RESTful HTTP API for all device-application communication. Key endpoints include:</p>
+
+<table>
+<tr>
+<th>Endpoint</th>
+<th>Method</th>
+<th>Description</th>
+</tr>
+<tr>
+<td>/ping</td>
+<td>GET</td>
+<td>Connection health check</td>
+</tr>
+<tr>
+<td>/api/schedules</td>
+<td>GET</td>
+<td>Retrieve all schedules</td>
+</tr>
+<tr>
+<td>/api/schedules</td>
+<td>POST</td>
+<td>Create new schedule</td>
+</tr>
+<tr>
+<td>/api/schedules/{id}</td>
+<td>DELETE</td>
+<td>Delete schedule</td>
+</tr>
+<tr>
+<td>/api/schedules/{id}</td>
+<td>PATCH</td>
+<td>Toggle schedule enabled/disabled</td>
+</tr>
+<tr>
+<td>/api/dispense</td>
+<td>POST</td>
+<td>Trigger manual dispensing</td>
+</tr>
+<tr>
+<td>/api/alarm/settings</td>
+<td>GET</td>
+<td>Retrieve alarm configuration</td>
+</tr>
+<tr>
+<td>/api/alarm/settings</td>
+<td>POST</td>
+<td>Update alarm configuration</td>
+</tr>
+<tr>
+<td>/api/alarm/test</td>
+<td>GET</td>
+<td>Test alarm without dispensing</td>
+</tr>
+<tr>
+<td>/api/status</td>
+<td>GET</td>
+<td>Get device status</td>
+</tr>
+<tr>
+<td>/api/time</td>
+<td>POST</td>
+<td>Synchronize device time</td>
+</tr>
+</table>
+
+<h2>3.4 Hardware Design</h2>
+
+<h3>3.4.1 Components List</h3>
+
+<table>
+<tr>
+<th>Component</th>
+<th>Specification</th>
+<th>Purpose</th>
+</tr>
+<tr>
+<td>ESP32-WROOM-32</td>
+<td>Dual-core 240MHz, 4MB Flash</td>
+<td>Main controller</td>
+</tr>
+<tr>
+<td>SG90 Servo Motor</td>
+<td>180°, 4.8-6V, 1.8kg/cm torque</td>
+<td>Disk rotation</td>
+</tr>
+<tr>
+<td>Piezoelectric Buzzer</td>
+<td>5V, 85dB</td>
+<td>Audio alerts</td>
+</tr>
+<tr>
+<td>LED</td>
+<td>5mm, 3.3V</td>
+<td>Visual indicator</td>
+</tr>
+<tr>
+<td>Push Button</td>
+<td>Momentary, NO</td>
+<td>User acknowledgment</td>
+</tr>
+<tr>
+<td>Medication Disk</td>
+<td>5 compartments, 72° spacing</td>
+<td>Medication storage</td>
+</tr>
+<tr>
+<td>USB Cable</td>
+<td>Type-C/Micro-B</td>
+<td>Power supply</td>
+</tr>
+</table>
+
+<h3>3.4.2 Circuit Design</h3>
+
+<p><b>Pin Assignments:</b></p>
+<p class="no-indent" style="margin-left: 0.5in;">• GPIO 18: Servo motor PWM signal</p>
+<p class="no-indent" style="margin-left: 0.5in;">• GPIO 19: Buzzer output</p>
+<p class="no-indent" style="margin-left: 0.5in;">• GPIO 2: LED output (built-in LED)</p>
+<p class="no-indent" style="margin-left: 0.5in;">• GPIO 4: Button input (with internal pull-up)</p>
+
+<p class="center"><b>Figure 3.2: Wiring Diagram</b></p>
+
+<table style="width: 90%; margin: 0 auto;">
+<tr>
+<td style="border: 1px solid black; padding: 15pt;">
+<pre style="font-size: 9pt;">
+                        ESP32 DevKit
+                       ┌───────────────┐
+                       │               │
+             ┌─────────┤ GPIO 18       │ ← Servo Signal (Orange)
+             │         │               │
+        Servo│         │ GPIO 19 ──────┼──────┐ Buzzer (+)
+        Motor│         │               │      │
+             │         │ GPIO 2  ──────┼───┐  │ LED (Built-in)
+        ┌────┴────┐    │               │   │  │
+        │  SG90   │    │ GPIO 4  ──────┼─┐ │  │ Button
+        │ Orange  │←───┤ (Signal)      │ │ │  │
+        │ Red ────┼────┤ 5V            │ │ │  │
+        │ Brown ──┼────┤ GND           │ │ │  │
+        └─────────┘    │               │ │ │  │
+                       │ GND ──────────┼─┴─┴──┴─┐ Common Ground
+                       │               │        │
+                       │ 3.3V ─────────┼──┐     │
+                       └───────────────┘  │     │
+                                          │     │
+        ┌─────────┐    ┌─────────┐       │     │
+        │ Buzzer  │    │  Button │       │     │
+        │    +  ──┼────┤    +  ──┼───────┘     │
+        │    -  ──┼────┤    -  ──┼─────────────┘
+        └─────────┘    └─────────┘
+</pre>
+</td>
+</tr>
+</table>
+
+<h3>3.4.3 Mechanical Design</h3>
+
+<p>The medication dispensing mechanism consists of a rotating disk with five compartments, positioned above a fixed base with a single dispensing opening. The servo motor rotates the disk in 36-degree increments to align each compartment with the dispensing slot.</p>
+
+<p><b>Dispensing Sequence:</b></p>
+<p class="no-indent" style="margin-left: 0.5in;">1. Home position: 0° (no compartment aligned)</p>
+<p class="no-indent" style="margin-left: 0.5in;">2. Slot 1: 36° rotation</p>
+<p class="no-indent" style="margin-left: 0.5in;">3. Slot 2: 72° rotation</p>
+<p class="no-indent" style="margin-left: 0.5in;">4. Slot 3: 108° rotation</p>
+<p class="no-indent" style="margin-left: 0.5in;">5. Slot 4: 144° rotation</p>
+<p class="no-indent" style="margin-left: 0.5in;">6. Slot 5: 180° rotation</p>
+<p class="no-indent" style="margin-left: 0.5in;">7. Auto-reset to home position (0°)</p>
+
+<h2>3.5 Software Development</h2>
+
+<h3>3.5.1 Firmware Development</h3>
+
+<p>The ESP32 firmware is developed using the Arduino framework with PlatformIO as the build system. Key libraries utilized include:</p>
+
+<p class="no-indent" style="margin-left: 0.5in;">• <b>ESP32Servo:</b> PWM-based servo control</p>
+<p class="no-indent" style="margin-left: 0.5in;">• <b>ArduinoJson:</b> JSON parsing and serialization</p>
+<p class="no-indent" style="margin-left: 0.5in;">• <b>Preferences:</b> Non-volatile storage operations</p>
+<p class="no-indent" style="margin-left: 0.5in;">• <b>WiFi:</b> Access point configuration</p>
+<p class="no-indent" style="margin-left: 0.5in;">• <b>WebServer:</b> HTTP server implementation</p>
+
+<p><b>Firmware Features:</b></p>
+<p class="no-indent" style="margin-left: 0.5in;">• WiFi Access Point initialization (SSID: SmartMed_Device)</p>
+<p class="no-indent" style="margin-left: 0.5in;">• HTTP API endpoint handlers</p>
+<p class="no-indent" style="margin-left: 0.5in;">• Schedule management with time-based triggering</p>
+<p class="no-indent" style="margin-left: 0.5in;">• Configurable alarm patterns (Standard, Gentle, Urgent, Melody)</p>
+<p class="no-indent" style="margin-left: 0.5in;">• Persistent storage for schedules and settings</p>
+<p class="no-indent" style="margin-left: 0.5in;">• Real-time clock simulation using millis()</p>
+
+<p class="center"><b>Figure 3.3: Alarm Pattern Implementation (Code Excerpt)</b></p>
+
+<pre>
+// Pattern 0: Standard - Regular beeps
+void playStandardBeep() {
+  buzz(150);
+  delay(100);
+}
+
+// Pattern 1: Gentle - Soft double beep
+void playGentleBeep() {
+  buzz(50);
+  delay(50);
+  buzz(50);
+  delay(300);
+}
+
+// Pattern 2: Urgent - Rapid triple beep
+void playUrgentBeep() {
+  for (int i = 0; i < 3; i++) {
+    buzz(100);
+    delay(50);
+  }
+  delay(200);
+}
+
+// Pattern 3: Melody - Musical ascending tones
+void playMelodyBeep() {
+  tone(BUZZER_PIN, 523, 150); // C5
+  delay(200);
+  tone(BUZZER_PIN, 659, 150); // E5
+  delay(200);
+  tone(BUZZER_PIN, 784, 150); // G5
+  delay(300);
+}
+</pre>
+
+<h3>3.5.2 Mobile Application Development</h3>
+
+<p>The mobile application is developed using React Native (version 0.72.6) with TypeScript for type safety. The application architecture follows a component-based design with centralized state management.</p>
+
+<p class="center"><b>Figure 3.4: Application Structure</b></p>
+
+<pre>
+SmartMedApp/
+├── src/
+│   ├── components/      # Reusable UI components
+│   ├── screens/         # Main application screens
+│   │   ├── HomeScreen.tsx
+│   │   ├── ScheduleScreen.tsx
+│   │   ├── AddScheduleScreen.tsx
+│   │   ├── SettingsScreen.tsx
+│   │   └── DeviceConnectionScreen.tsx
+│   ├── services/        # API and device services
+│   │   ├── HTTPService.ts
+│   │   └── DeviceService.ts
+│   ├── config/          # Configuration files
+│   └── hooks/           # Custom React hooks
+├── android/             # Android native code
+└── package.json         # Dependencies
+</pre>
+
+<p><b>Key Dependencies:</b></p>
+<p class="no-indent" style="margin-left: 0.5in;">• axios: HTTP client for API communication</p>
+<p class="no-indent" style="margin-left: 0.5in;">• @react-navigation: Screen navigation</p>
+<p class="no-indent" style="margin-left: 0.5in;">• react-native-vector-icons: UI icons</p>
+<p class="no-indent" style="margin-left: 0.5in;">• @react-native-async-storage: Local data persistence</p>
+
+<p><b>Screen Descriptions:</b></p>
+
+<table>
+<tr>
+<th>Screen</th>
+<th>Purpose</th>
+</tr>
+<tr>
+<td>HomeScreen</td>
+<td>Dashboard displaying device status and upcoming schedules</td>
+</tr>
+<tr>
+<td>ScheduleScreen</td>
+<td>List view of all medication schedules</td>
+</tr>
+<tr>
+<td>AddScheduleScreen</td>
+<td>Form for creating/editing schedules</td>
+</tr>
+<tr>
+<td>SettingsScreen</td>
+<td>Device settings, alarm configuration, and testing</td>
+</tr>
+<tr>
+<td>DeviceConnectionScreen</td>
+<td>WiFi connection management</td>
+</tr>
+</table>
+
+<h2>3.6 Data Management</h2>
+
+<h3>3.6.1 Schedule Data Structure</h3>
+
+<pre>
+{
+  "id": 1,
+  "name": "Morning Medication",
+  "hour": 8,
+  "minute": 0,
+  "enabled": true,
+  "interval": 0,
+  "lastDispensed": 0,
+  "dispensedToday": false
+}
+</pre>
+
+<h3>3.6.2 Alarm Settings Structure</h3>
+
+<pre>
+{
+  "duration": 30,
+  "pattern": 0,
+  "patterns": ["Standard", "Gentle", "Urgent", "Melody"]
+}
+</pre>
+
+<h3>3.6.3 Storage Implementation</h3>
+
+<p>The ESP32 utilizes the Preferences library for non-volatile storage:</p>
+
+<p class="no-indent" style="margin-left: 0.5in;">• <b>Namespace "schedules":</b> Stores medication schedule data</p>
+<p class="no-indent" style="margin-left: 0.5in;">• <b>Namespace "alarm":</b> Stores alarm duration and pattern settings</p>
+<p class="no-indent" style="margin-left: 0.5in;">• <b>Namespace "device":</b> Stores device configuration</p>
+
+<p>Data is automatically loaded on device startup and saved after each modification.</p>
+
+<h2>3.7 Testing Procedures</h2>
+
+<h3>3.7.1 Unit Testing</h3>
+
+<p>Individual component testing includes:</p>
+<p class="no-indent" style="margin-left: 0.5in;">• Servo motor range of motion verification (0-180°)</p>
+<p class="no-indent" style="margin-left: 0.5in;">• Buzzer functionality across all patterns</p>
+<p class="no-indent" style="margin-left: 0.5in;">• Button debouncing and response time</p>
+<p class="no-indent" style="margin-left: 0.5in;">• LED illumination under various conditions</p>
+<p class="no-indent" style="margin-left: 0.5in;">• WiFi AP connectivity establishment</p>
+
+<h3>3.7.2 Integration Testing</h3>
+
+<p>System integration tests verify:</p>
+<p class="no-indent" style="margin-left: 0.5in;">• API endpoint response accuracy</p>
+<p class="no-indent" style="margin-left: 0.5in;">• Schedule creation and storage persistence</p>
+<p class="no-indent" style="margin-left: 0.5in;">• Time synchronization between app and device</p>
+<p class="no-indent" style="margin-left: 0.5in;">• Alarm triggering at scheduled times</p>
+<p class="no-indent" style="margin-left: 0.5in;">• Dispensing mechanism activation sequence</p>
+
+<h3>3.7.3 Functional Testing</h3>
+
+<table>
+<tr>
+<th>Test Case</th>
+<th>Description</th>
+<th>Expected Result</th>
+</tr>
+<tr>
+<td>TC01</td>
+<td>Create new schedule via app</td>
+<td>Schedule saved and displayed</td>
+</tr>
+<tr>
+<td>TC02</td>
+<td>Trigger scheduled dispense</td>
+<td>Servo rotates, alarm sounds</td>
+</tr>
+<tr>
+<td>TC03</td>
+<td>Change alarm pattern</td>
+<td>New pattern plays on test</td>
+</tr>
+<tr>
+<td>TC04</td>
+<td>Adjust alarm duration</td>
+<td>Alarm plays for specified time</td>
+</tr>
+<tr>
+<td>TC05</td>
+<td>Delete schedule</td>
+<td>Schedule removed from list</td>
+</tr>
+<tr>
+<td>TC06</td>
+<td>Device restart</td>
+<td>Settings and schedules persist</td>
+</tr>
+<tr>
+<td>TC07</td>
+<td>Manual dispense</td>
+<td>Immediate servo rotation</td>
+</tr>
+<tr>
+<td>TC08</td>
+<td>Button acknowledgment</td>
+<td>Alarm stops when pressed</td>
+</tr>
+</table>
+
+<h3>3.7.4 User Acceptance Testing</h3>
+
+<p>User acceptance testing will be conducted with a sample of potential users to evaluate:</p>
+<p class="no-indent" style="margin-left: 0.5in;">• Ease of initial setup</p>
+<p class="no-indent" style="margin-left: 0.5in;">• Intuitiveness of mobile application interface</p>
+<p class="no-indent" style="margin-left: 0.5in;">• Audibility of alarm patterns</p>
+<p class="no-indent" style="margin-left: 0.5in;">• Overall satisfaction with system functionality</p>
+
+<h2>3.8 Development Tools</h2>
+
+<table>
+<tr>
+<th>Tool</th>
+<th>Purpose</th>
+</tr>
+<tr>
+<td>Visual Studio Code</td>
+<td>Code editor</td>
+</tr>
+<tr>
+<td>PlatformIO</td>
+<td>ESP32 build and upload</td>
+</tr>
+<tr>
+<td>Android Studio</td>
+<td>Android SDK and emulator</td>
+</tr>
+<tr>
+<td>Node.js</td>
+<td>React Native development</td>
+</tr>
+<tr>
+<td>Git</td>
+<td>Version control</td>
+</tr>
+<tr>
+<td>Serial Monitor</td>
+<td>Firmware debugging</td>
+</tr>
+</table>
+
+<h2>3.9 Ethical Considerations</h2>
+
+<p>The development of SmartMed considers the following ethical aspects:</p>
+
+<p><b>1. User Privacy:</b> The system operates locally without cloud connectivity, ensuring medication schedules remain private.</p>
+
+<p><b>2. Safety:</b> The system provides reminders and assistance but does not replace professional medical advice or monitoring.</p>
+
+<p><b>3. Accessibility:</b> The mobile application design considers elderly users with larger text, simple navigation, and customizable audio alerts.</p>
+
+<p><b>4. Data Security:</b> WiFi Access Point mode with password protection prevents unauthorized access to device settings.</p>
+
+<h2>3.10 Summary</h2>
+
+<p>This chapter presented the methodology for developing the SmartMed automated medication dispensing system. The developmental research design guides the systematic creation of hardware and software components, with iterative testing ensuring functionality and reliability. The combination of ESP32 microcontroller, servo-based dispensing mechanism, and React Native mobile application provides a comprehensive solution for medication management that addresses the gaps identified in existing systems.</p>
+
+<p style="page-break-before: always;"></p>
+
+<h1>REFERENCES</h1>
+
+<div class="references">
+<p>Aldeer, M., Javanmard, M., & Martin, R. P. (2018). A review of medication adherence monitoring technologies. <i>Applied System Innovation</i>, 1(2), 14.</p>
+
+<p>Atzori, L., Iera, A., & Morabito, G. (2010). The internet of things: A survey. <i>Computer Networks</i>, 54(15), 2787-2805.</p>
+
+<p>Chen, X., Wang, Y., & Li, Z. (2019). Design of intelligent medication dispensing system based on Arduino. <i>Journal of Physics: Conference Series</i>, 1302(2), 022043.</p>
+
+<p>Dimitrov, D. V. (2016). Medical internet of things and big data in healthcare. <i>Healthcare Informatics Research</i>, 22(3), 156-163.</p>
+
+<p>Eisenman, B. (2016). <i>Learning React Native: Building Native Mobile Apps with JavaScript</i>. O'Reilly Media.</p>
+
+<p>Espressif Systems. (2023). <i>ESP32 Series Datasheet</i>. Retrieved from https://www.espressif.com/</p>
+
+<p>Hamine, S., Gerber, E., Larsen, M., & Eapen, Z. J. (2015). Impact of mHealth chronic disease management on treatment adherence and patient outcomes: A systematic review. <i>Journal of Medical Internet Research</i>, 17(2), e52.</p>
+
+<p>Kumar, A., & Sharma, R. (2021). Smart medicine box using ESP32 with mobile application. <i>International Journal of Engineering Research & Technology</i>, 10(5), 342-347.</p>
+
+<p>Lee, E. A., & Seshia, S. A. (2017). <i>Introduction to Embedded Systems: A Cyber-Physical Systems Approach</i>. MIT Press.</p>
+
+<p>Maier, A., Sharp, A., & Vagapov, Y. (2017). Comparative analysis and practical implementation of the ESP32 microcontroller module for the internet of things. <i>Internet Technologies and Applications (ITA)</i>, 143-148.</p>
+
+<p>Mertens, M., Vandenbulcke, S., Brugnaro, S., & Spinewine, A. (2018). Electronic medication management systems in older adults: A systematic review. <i>Drugs & Aging</i>, 35(10), 893-905.</p>
+
+<p>Osterberg, L., & Blaschke, T. (2005). Adherence to medication. <i>New England Journal of Medicine</i>, 353(5), 487-497.</p>
+
+<p>Peng, Y., Wang, R., & Zhang, H. (2016). Design of medication reminder app for elderly based on user experience. <i>International Conference on Human-Computer Interaction</i>, 423-432.</p>
+
+<p>Rosenstock, I. M. (1966). Why people use health services. <i>Milbank Memorial Fund Quarterly</i>, 44(3), 94-127.</p>
+
+<p>Santos, J., Rodrigues, J., Silva, B., & Casal, J. (2019). An IoT-based mobile gateway for intelligent personal assistants on mobile health environments. <i>Journal of Network and Computer Applications</i>, 71, 194-204.</p>
+
+<p>Vasilescu, I., Popescu, D., & Stoica, F. (2020). Smart pill dispenser: IoT solution for elderly medication management. <i>E-Health and Bioengineering Conference (EHB)</i>, 1-4.</p>
+
+<p>World Health Organization. (2003). <i>Adherence to Long-Term Therapies: Evidence for Action</i>. Geneva: WHO.</p>
+</div>
+
+<p style="page-break-before: always;"></p>
+
+<h1>APPENDICES</h1>
+
+<h2>Appendix A: ESP32 Pin Configuration</h2>
+
+<table>
+<tr>
+<th>GPIO</th>
+<th>Function</th>
+<th>Description</th>
+</tr>
+<tr>
+<td>18</td>
+<td>PWM Output</td>
+<td>Servo motor control</td>
+</tr>
+<tr>
+<td>19</td>
+<td>Digital Output</td>
+<td>Buzzer</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Digital Output</td>
+<td>Built-in LED</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Digital Input</td>
+<td>Push button (pull-up)</td>
+</tr>
+</table>
+
+<h2>Appendix B: API Endpoint Documentation</h2>
+
+<p>Detailed API documentation with request/response examples is available in the project repository at /esp32-firmware/API_REFERENCE.md.</p>
+
+<h2>Appendix C: Mobile Application Screenshots</h2>
+
+<p>(To be added during final documentation)</p>
+
+<h2>Appendix D: Bill of Materials</h2>
+
+<table>
+<tr>
+<th>Item</th>
+<th>Quantity</th>
+<th>Unit Price</th>
+<th>Total</th>
+</tr>
+<tr>
+<td>ESP32 DevKit</td>
+<td>1</td>
+<td>₱350</td>
+<td>₱350</td>
+</tr>
+<tr>
+<td>SG90 Servo Motor</td>
+<td>1</td>
+<td>₱85</td>
+<td>₱85</td>
+</tr>
+<tr>
+<td>Piezoelectric Buzzer</td>
+<td>1</td>
+<td>₱25</td>
+<td>₱25</td>
+</tr>
+<tr>
+<td>Push Button</td>
+<td>1</td>
+<td>₱10</td>
+<td>₱10</td>
+</tr>
+<tr>
+<td>Jumper Wires</td>
+<td>10</td>
+<td>₱5</td>
+<td>₱50</td>
+</tr>
+<tr>
+<td>USB Cable</td>
+<td>1</td>
+<td>₱100</td>
+<td>₱100</td>
+</tr>
+<tr>
+<td>3D Printed Enclosure</td>
+<td>1</td>
+<td>₱500</td>
+<td>₱500</td>
+</tr>
+<tr>
+<td colspan="3"><b>Total</b></td>
+<td><b>₱1,120</b></td>
+</tr>
+</table>
+
+<br><br>
+<p class="center"><i>Document prepared for academic purposes</i></p>
+<p class="center"><i>SmartMed Project – 2026</i></p>
+
+</body>
+</html>

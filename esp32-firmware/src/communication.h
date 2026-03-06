@@ -198,9 +198,8 @@ void handleClearSchedules() {
 }
 
 void handleManualDispense() {
-  if (deviceState == IDLE) {
-    deviceState = ALARM_TRIGGERED;
-    alarmActive = true;
+  if (deviceState == IDLE || deviceState == ALARM_RINGING) {
+    triggerManualDispense();
     server.send(200, "application/json", "{\"success\":true,\"message\":\"Dispensing started\"}");
   } else {
     server.send(409, "application/json", "{\"error\":\"Device busy\"}");

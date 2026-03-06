@@ -1,0 +1,44 @@
+<svg width="512" height="512" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bgGradient" x1="0%" y1="100%" x2="0%" y2="0%">
+      <stop offset="0%" stop-color="#0044cc" />
+      <stop offset="100%" stop-color="#00cc99" />
+    </linearGradient>
+  </defs>
+
+  <rect x="0" y="0" width="512" height="512" rx="110" ry="110" fill="url(#bgGradient)" />
+
+  <g transform="translate(256, 240)" fill="none" stroke="white" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
+    
+    <path d="M -50 -80 L -50 -30 L -100 -30 A 20 20 0 0 0 -120 -10 L -120 50 A 20 20 0 0 0 -100 70 L -40 70 A 10 10 0 0 1 -30 80 L -30 130 A 20 20 0 0 0 -10 150 L 50 150 A 20 20 0 0 0 70 130 L 70 80 A 10 10 0 0 1 80 70 L 130 70 A 20 20 0 0 0 150 50 L 150 -10 A 20 20 0 0 0 130 -30 L 80 -30 A 10 10 0 0 1 70 -40 L 70 -100 A 20 20 0 0 0 50 -120 L -10 -120 A 20 20 0 0 0 -30 -100 L -30 -50 A 10 10 0 0 1 -50 -40 Z" fill="white" stroke="none" />
+
+    <g stroke="#0088bb" stroke-width="6">
+        <circle cx="-75" cy="20" r="18" />
+        <path d="M -75 -4 L -75 4 M -75 36 L -75 44 M -51 20 L -43 20 M -99 20 L -107 20 M -58 3 L -52 -3 M -92 37 L -98 43 M -58 37 L -52 43 M -92 3 L -98 -3" stroke-width="8" />
+        
+        <path d="M 40 20 L 60 20 L 75 -10 L 90 40 L 105 20 L 125 20" fill="none" />
+    </g>
+
+
+    <g stroke="white" fill="white" stroke-width="5">
+      <line x1="0" y1="-135" x2="0" y2="-170" /><circle cx="0" cy="-175" r="7" stroke="none" />
+      <line x1="-40" y1="-130" x2="-60" y2="-160" /><circle cx="-63" cy="-165" r="7" stroke="none" />
+      <line x1="40" y1="-130" x2="60" y2="-160" /><circle cx="63" cy="-165" r="7" stroke="none" />
+      
+      <line x1="160" y1="20" x2="190" y2="20" /><circle cx="195" cy="20" r="7" stroke="none" />
+      <line x1="155" y1="-30" x2="185" y2="-50" /><circle cx="190" cy="-53" r="7" stroke="none" />
+      <line x1="155" y1="70" x2="185" y2="90" /><circle cx="190" cy="93" r="7" stroke="none" />
+
+      <line x1="20" y1="165" x2="20" y2="195" /><circle cx="20" cy="200" r="7" stroke="none" />
+      <line x1="-20" y1="165" x2="-20" y2="195" /><circle cx="-20" cy="200" r="7" stroke="none" />
+      <line x1="60" y1="160" x2="85" y2="185" /><circle cx="89" cy="189" r="7" stroke="none" />
+      <line x1="-60" y1="160" x2="-85" y2="185" /><circle cx="-89" cy="189" r="7" stroke="none" />
+      
+      <line x1="-130" y1="20" x2="-165" y2="20" /><circle cx="-170" cy="20" r="7" stroke="none" />
+      <line x1="-125" y1="-30" x2="-155" y2="-50" /><circle cx="-160" cy="-53" r="7" stroke="none" />
+      <line x1="-125" y1="70" x2="-155" y2="90" /><circle cx="-160" cy="93" r="7" stroke="none" />
+    </g>
+  </g>
+
+  <text x="256" y="440" font-family="Arial, sans-serif" font-size="70" font-weight="bold" fill="white" text-anchor="middle">Smart Med</text>
+</svg>

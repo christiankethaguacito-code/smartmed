@@ -19,8 +19,7 @@ void checkMedicationSchedule();
 void handleDispensingStateMachine();
 void handleAlarm();
 void dispensePill();
-bool detectHand();
-bool detectPillDropped();
+void triggerManualDispense();
 void loadSchedules();
 void saveSchedules();
 void addSchedule(int hour, int minute, int interval, const char* name);
@@ -54,7 +53,7 @@ void checkMedicationSchedule() {
       
       // Trigger alarm
       Serial.println("Medication time! Schedule: " + String(schedules[i].name));
-      deviceState = ALARM_TRIGGERED;
+      deviceState = ALARM_RINGING;
       alarmActive = true;
       schedules[i].lastDispensed = millis();
       break;
@@ -62,7 +61,7 @@ void checkMedicationSchedule() {
   }
 }
 
-// State machine for dispensing process
+// State machine for dispensing process (Simplified - No sensors)
 void handleDispensingStateMachine() {
   static unsigned long stateStartTime = 0;
   
@@ -71,48 +70,33 @@ void handleDispensingStateMachine() {
       // Nothing to do
       break;
       
-    case ALARM_TRIGGERED:
-      // Alarm is ringing, waiting for user interaction
-      // Transition to waiting for hand
-      deviceState = WAITING_FOR_HAND;
-      stateStartTime = millis();
-      Serial.println("Waiting for hand detection...");
+    case ALARM_RINGING:
+      // Alarm is ringing
       digitalWrite(LED_PIN, HIGH);
-      break;
       
-    case WAITING_FOR_HAND:
-      // Check if hand is detected
-      if (detectHand()) {
-        Serial.println("Hand detected! Dispensing pill...");
+      // Auto-dispense after alarm duration or wait for manual trigger via app
+      if (millis() - stateStartTime > ALARM_DURATION) {
+        Serial.println("Alarm timeout - auto dispensing...");
         deviceState = DISPENSING;
-        stateStartTime = millis();
-      } else if (millis() - stateStartTime > HAND_DETECT_TIMEOUT) {
-        // Timeout - continue alarm
-        Serial.println("Hand detection timeout - alarm continues");
-        stateStartTime = millis(); // Reset timer
       }
       break;
       
     case DISPENSING:
       // Dispense the pill
       dispensePill();
-      deviceState = PILL_DROPPED;
+      deviceState = DISPENSED;
       stateStartTime = millis();
+      Serial.println("Pill dispensed! Please take medication.");
       break;
       
-    case PILL_DROPPED:
-      // Check if pill was successfully dropped
-      if (detectPillDropped()) {
-        Serial.println("Pill dispensed successfully!");
+    case DISPENSED:
+      // Keep LED on for 5 seconds after dispensing
+      if (millis() - stateStartTime > 5000) {
+        Serial.println("Dispensing cycle complete");
         alarmActive = false;
         digitalWrite(BUZZER_PIN, LOW);
         digitalWrite(LED_PIN, LOW);
         deviceState = IDLE;
-      } else if (millis() - stateStartTime > 5000) {
-        // Timeout - pill not detected, go back to waiting
-        Serial.println("Pill drop not confirmed - retrying");
-        deviceState = WAITING_FOR_HAND;
-        stateStartTime = millis();
       }
       break;
       
@@ -122,6 +106,8 @@ void handleDispensingStateMachine() {
         Serial.println("Resetting from error state");
         deviceState = IDLE;
         alarmActive = false;
+        digitalWrite(BUZZER_PIN, LOW);
+        digitalWrite(LED_PIN, LOW);
       }
       break;
   }
@@ -159,15 +145,13 @@ void rotateToNextSlot() {
   pillServo.write(targetAngle);
 }
 
-// Detect if hand is present under dispenser
-bool detectHand() {
-  return digitalRead(IR_SENSOR_PIN) == LOW; // IR sensor returns LOW when object detected
-}
-
-// Detect if pill has been dropped
-bool detectPillDropped() {
-  // This could be a beam-break sensor or weight sensor
-  return digitalRead(PILL_DETECT_PIN) == LOW;
+// Manual dispense trigger (called via app/button)
+void triggerManualDispense() {
+  if (deviceState == ALARM_RINGING || deviceState == IDLE) {
+    Serial.println("Manual dispense triggered");
+    deviceState = DISPENSING;
+    alarmActive = false;
+  }
 }
 
 // Load schedules from EEPROM

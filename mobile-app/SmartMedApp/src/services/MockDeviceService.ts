@@ -8,19 +8,19 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 const MOCK_MODE_KEY = '@smartmed_mock_mode';
 
 // Dynamic mock mode - reads from AsyncStorage
-let _mockModeEnabled = true; // Default to true
+let _mockModeEnabled = false; // Default to FALSE for real device testing
 let _isInitialized = false;
 
 export async function getMockMode(): Promise<boolean> {
   try {
     const value = await AsyncStorage.getItem(MOCK_MODE_KEY);
-    const mode = value !== null ? JSON.parse(value) : true;
+    const mode = value !== null ? JSON.parse(value) : false; // Default FALSE for real device
     _mockModeEnabled = mode;
     _isInitialized = true;
     return mode;
   } catch (error) {
     // Silent fallback - no console errors
-    return true;
+    return false; // Default FALSE for real device
   }
 }
 
@@ -50,6 +50,7 @@ interface MockSchedule {
   enabled: boolean;
   interval: number;
   pillCount: number;
+  slot: number;
   lastDispensed?: Date;
 }
 
@@ -62,7 +63,8 @@ class MockDeviceService {
       minute: 0,
       enabled: true,
       interval: 24,
-      pillCount: 2,
+      pillCount: 1,
+      slot: 1,
       lastDispensed: new Date(Date.now() - 3600000), // 1 hour ago
     },
     {
@@ -73,6 +75,7 @@ class MockDeviceService {
       enabled: true,
       interval: 12,
       pillCount: 1,
+      slot: 2,
       lastDispensed: new Date(Date.now() - 7200000), // 2 hours ago
     },
     {
@@ -83,6 +86,7 @@ class MockDeviceService {
       enabled: false,
       interval: 24,
       pillCount: 1,
+      slot: 1,
     },
     {
       id: 4,
@@ -92,6 +96,7 @@ class MockDeviceService {
       enabled: true,
       interval: 24,
       pillCount: 1,
+      slot: 2,
     },
   ];
 
@@ -254,15 +259,15 @@ class MockDeviceService {
     console.log('[MOCK] All schedules cleared');
   }
 
-  async dispense(pillCount: number = 1): Promise<void> {
-    console.log('[MOCK] Dispensing pills...', pillCount);
+  async dispense(slot: number = 1): Promise<void> {
+    console.log(`[MOCK] Dispensing from slot ${slot}...`);
     
     if (!this.mockWifiConnected && !this.mockBleConnected) {
       throw new Error('No connection available');
     }
 
     await this.delay(2000); // Simulate mechanical dispensing time
-    console.log('[MOCK] Pills dispensed successfully');
+    console.log(`[MOCK] Slot ${slot} dispensed successfully`);
   }
 
   async getStatus(): Promise<any> {
@@ -281,9 +286,12 @@ class MockDeviceService {
     return {
       state: randomState,
       alarmActive: randomState === 1,
-      currentSlot: Math.floor(Math.random() * 6),
+      slots: 2,
       scheduleCount: this.mockSchedules.filter(s => s.enabled).length,
       connected: true,
+      tofSensorReady: true,
+      tofDistance: Math.floor(Math.random() * 100) + 20, // 20-120mm random distance
+      medicineTakenByTOF: Math.random() > 0.7, // 30% chance medicine was taken
     };
   }
 
@@ -477,6 +485,39 @@ class MockDeviceService {
   setMockSignalStrength(strength: number): void {
     this.mockSignalStrength = Math.max(0, Math.min(100, strength));
     console.log('[MOCK] Signal strength set to:', this.mockSignalStrength);
+  }
+
+  // Mock calibration methods
+  private mockCalibration = {
+    slot1: { homeAngle: 0, dispenseAngle: 180, holdTime: 500, moveDelay: 500, jiggleAngle: 15, jiggleCount: 5, jiggleDelay: 150 },
+    slot2: { homeAngle: 0, dispenseAngle: 180, holdTime: 500, moveDelay: 500, jiggleAngle: 15, jiggleCount: 5, jiggleDelay: 150 },
+    servoType: '180-degree',
+  };
+
+  async getCalibration() {
+    console.log('[MOCK] Getting calibration...');
+    await this.delay(300);
+    return { ...this.mockCalibration };
+  }
+
+  async setCalibration(settings: any) {
+    console.log('[MOCK] Setting calibration:', settings);
+    await this.delay(300);
+    if (settings.slot1) Object.assign(this.mockCalibration.slot1, settings.slot1);
+    if (settings.slot2) Object.assign(this.mockCalibration.slot2, settings.slot2);
+    return { success: true };
+  }
+
+  async testRotate(params: {slot: number; homeAngle?: number; dispenseAngle?: number; holdTime?: number; moveDelay?: number}) {
+    console.log('[MOCK] Test rotate:', params);
+    await this.delay((params.moveDelay || 500) * 2 + (params.holdTime || 500));
+    return { success: true, ...params };
+  }
+
+  async nudgeServo(params: {slot: number; angle: number; holdMs?: number}) {
+    console.log('[MOCK] Nudge:', params);
+    await this.delay(params.holdMs || 500);
+    return { success: true, ...params };
   }
 }
 

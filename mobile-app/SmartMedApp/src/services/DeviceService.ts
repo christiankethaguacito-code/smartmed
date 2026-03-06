@@ -247,6 +247,7 @@ class DeviceService {
     minute: number;
     interval: number;
     name: string;
+    slot: number;
   }) {
     if (this.useMock()) {
       return await MockDeviceService.addSchedule({...schedule, enabled: true, pillCount: 1});
@@ -274,15 +275,15 @@ class DeviceService {
     throw new Error('Not connected to device');
   }
 
-  async manualDispense() {
+  async manualDispense(slot: number = 1) {
     if (this.useMock()) {
-      return await MockDeviceService.dispense(1);
+      return await MockDeviceService.dispense(slot);
     }
     
     if (this.wifiConnected) {
-      return await HTTPService.manualDispense();
+      return await HTTPService.manualDispense(slot);
     } else if (this.bleConnected) {
-      return await BLEService.manualDispense();
+      return await BLEService.manualDispense(slot);
     }
     throw new Error('Not connected to device');
   }
@@ -399,6 +400,58 @@ class DeviceService {
       throw new Error('Diagnostic logs only available via WiFi Direct. Please connect via WiFi.');
     }
     throw new Error('Not connected to device');
+  }
+
+  // Servo calibration methods
+  async getCalibration() {
+    if (this.useMock()) {
+      return await MockDeviceService.getCalibration();
+    }
+    if (this.wifiConnected) {
+      return await HTTPService.getCalibration();
+    }
+    throw new Error('Calibration requires WiFi Direct connection');
+  }
+
+  // TOF Sensor re-init
+  async reinitSensor() {
+    if (this.useMock()) {
+      return { success: true, sensorReady: true, message: 'Mock sensor re-initialized', distance: 42 };
+    }
+    if (this.wifiConnected) {
+      return await HTTPService.reinitSensor();
+    }
+    throw new Error('Sensor re-init requires WiFi Direct connection');
+  }
+
+  async setCalibration(settings: any) {
+    if (this.useMock()) {
+      return await MockDeviceService.setCalibration(settings);
+    }
+    if (this.wifiConnected) {
+      return await HTTPService.setCalibration(settings);
+    }
+    throw new Error('Calibration requires WiFi Direct connection');
+  }
+
+  async testRotate(params: {slot: number; homeAngle?: number; dispenseAngle?: number; holdTime?: number; moveDelay?: number}) {
+    if (this.useMock()) {
+      return await MockDeviceService.testRotate(params);
+    }
+    if (this.wifiConnected) {
+      return await HTTPService.testRotate(params);
+    }
+    throw new Error('Test rotate requires WiFi Direct connection');
+  }
+
+  async nudgeServo(params: {slot: number; angle: number; holdMs?: number}) {
+    if (this.useMock()) {
+      return await MockDeviceService.nudgeServo(params);
+    }
+    if (this.wifiConnected) {
+      return await HTTPService.nudgeServo(params);
+    }
+    throw new Error('Nudge requires WiFi Direct connection');
   }
 
   isConnected(): boolean {

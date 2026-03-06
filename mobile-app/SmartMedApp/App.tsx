@@ -24,6 +24,8 @@ import AddScheduleScreen from './src/screens/AddScheduleScreen';
 import DeviceConnectionScreen from './src/screens/DeviceConnectionScreen';
 import {LoggerScreen} from './src/screens/LoggerScreen';
 import DeveloperScreen from './src/screens/DeveloperScreen';
+import AboutTeamScreen from './src/screens/AboutTeamScreen';
+import CalibrationScreen from './src/screens/CalibrationScreen';
 
 const Tab = createBottomTabNavigator();
 const Stack = createStackNavigator();
@@ -97,6 +99,16 @@ function App(): React.JSX.Element {
               name="Developer"
               component={DeveloperScreen}
               options={{title: 'Developer Options'}}
+            />
+            <Stack.Screen
+              name="AboutTeam"
+              component={AboutTeamScreen}
+              options={{headerShown: false}}
+            />
+            <Stack.Screen
+              name="Calibration"
+              component={CalibrationScreen}
+              options={{title: 'Servo Calibration'}}
             />
           </Stack.Navigator>
           <ToastContainer />

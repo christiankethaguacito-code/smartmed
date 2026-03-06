@@ -1,13 +1,29 @@
 # SmartMed Dispenser
 
-ESP32-based smart medication dispenser with React Native mobile app control. Features automated pill dispensing with alarm notifications, hand detection for safe operation, and **dual connectivity (WiFi Direct + Bluetooth LE)** - works completely **offline**, no internet required!
+ESP32-based smart medication dispenser with React Native mobile app control. Features automated pill dispensing with alarm notifications, and **dual connectivity (WiFi Direct + Bluetooth LE)** - works completely **offline**, no internet required!
+
+## ⚠️ Hardware Update: Simplified Setup
+
+**This project now uses SIMPLIFIED HARDWARE** based on available materials:
+- ✅ ESP32 DevKit, Servo Motor, Buzzer, Jumper Wires, Breadboard, Battery (optional)
+- ❌ **No sensors required** (IR sensors removed from design)
+- 🎯 **Faster assembly** (20 minutes vs 1-2 hours)
+- 📱 **App-based confirmation** instead of automatic sensor detection
+
+**📚 Documentation Quick Links:**
+- 🚀 **[QUICK_START_SIMPLIFIED.md](QUICK_START_SIMPLIFIED.md)** - Build in 30 minutes! ⭐ START HERE
+- 🔌 **[WIRING_SIMPLIFIED.md](WIRING_SIMPLIFIED.md)** - Complete wiring guide
+- 📖 **[HARDWARE_SIMPLIFICATION_SUMMARY.md](HARDWARE_SIMPLIFICATION_SUMMARY.md)** - What changed & why
+- 📚 **[DOCUMENTATION_INDEX.md](DOCUMENTATION_INDEX.md)** - Find any document
+- 🆘 **[TROUBLESHOOTING_QUICK_GUIDE.md](TROUBLESHOOTING_QUICK_GUIDE.md)** - Fix problems fast
 
 ## 🎯 Key Features
 
 - **Automated Dispensing**: Servo-based rotating disk mechanism (6-slot revolver design)
 - **Smart Scheduling**: Set multiple medication schedules via mobile app
-- **Safety First**: IR hand detection ensures pills are caught safely
-- **Persistent Alarms**: Alarm continues until pill is successfully dispensed
+- **Time-Based Alarms**: Buzzer sounds at scheduled times
+- **Manual Confirmation**: User confirms via app that medication was taken
+- **Auto-Dispense**: Automatic dispensing after 30-second alarm timeout
 - **Dual Connectivity**: 
   - **WiFi Direct** (AP Mode) - Full features, local HTTP server
   - **Bluetooth LE** - Basic features, direct pairing
@@ -61,65 +77,65 @@ Phone ←→ Bluetooth ←→ ESP32
 - **Limited features** (add/toggle schedules, manual dispense)
 - Great for quick medication dispensing when away from WiFi
 
-## 🔧 Hardware Requirements
+## 🔧 Hardware Requirements (Simplified Setup)
 
-### ESP32 Components
-- **Microcontroller**: ESP32 DevKit (any variant)
-- **Servo Motor**: SG90 or similar (for rotating disk)
-- **Buzzer**: Active or passive buzzer (alarm)
-- **IR Sensor**: IR proximity sensor (hand detection)
-- **Pill Detection**: Beam-break or tilt sensor (confirm dispensing)
-- **Battery**: Li-ion battery (3.7V, 2000mAh+ recommended)
-- **Voltage Divider**: 10kΩ resistors for battery monitoring
+### Required Components
+- **ESP32 DevKit** - Any ESP32 development board
+- **Servo Motor** - SG90 or similar (rotating pill dispenser)
+- **Passive Buzzer** - 5V buzzer for alarm
+- **Jumper Wires** - Male-to-male breadboard wires
+- **Breadboard** - For prototyping connections
+- **Power Supply** - USB cable OR 18650 battery with TP4056 charger
 
 ### Optional Components
-- **RTC Module**: DS3231 for accurate timekeeping (recommended)
-- **Status LED**: For visual feedback
-- **Power Switch**: For battery control
+- **18650 Battery** - For portable/cordless operation (3.7V, 2000-3400mAh)
+- **TP4056 Module** - USB charging module for battery
+- **10kΩ Resistors (x2)** - Voltage divider for battery monitoring
+- **Enclosure** - 3D printed or plastic box
 
-## 📐 Wiring Diagram
+**📚 Complete Assembly Guide:** See [WIRING_SIMPLIFIED.md](WIRING_SIMPLIFIED.md)
+
+## 📐 Pin Connections (Simplified)
 
 ```
 ESP32 Pin Connections:
-├── GPIO 18 → Servo Signal (PWM)
+├── GPIO 18 → Servo Signal (Orange wire)
 ├── GPIO 19 → Buzzer (+)
-├── GPIO 21 → IR Sensor OUT
-├── GPIO 22 → Pill Detection Sensor
-├── GPIO 2  → Status LED
-├── GPIO 34 → Battery Voltage (via voltage divider)
-├── 5V      → Servo VCC, IR Sensor VCC
-├── 3.3V    → Alternative power for sensors
-└── GND     → Common ground for all components
+├── GPIO 2  → Status LED (Built-in, no wiring needed)
+├── GPIO 34 → Battery Voltage Monitor (optional, via voltage divider)
+├── 5V      → Servo VCC (Red wire)
+└── GND     → All grounds (Servo GND, Buzzer -, Battery -)
 
-Voltage Divider for Battery Monitoring:
+Optional Battery Monitoring:
 Battery (+) ─── 10kΩ ─┬─── 10kΩ ─── GND
                       │
                    GPIO 34
 ```
 
-### Voltage Divider Calculation
-- Input: 3.0V - 4.2V (Li-ion battery range)
-- Output: 1.5V - 2.1V (safe for ESP32 ADC)
-- Ratio: 2:1 (using two 10kΩ resistors)
+**⚠️ Note:** No external sensors required! The system uses time-based alarms with app confirmation.
 
-## 🔨 Hardware Assembly
+## 🔨 Quick Hardware Setup
 
-### 1. Rotating Disk Mechanism
-The pill dispenser uses a revolver-style rotating disk:
-- **Design**: 6 slots arranged in a circle (like a .38 magnum cylinder)
-- **Rotation**: Servo rotates 60° per slot
-- **Operation**: Each rotation moves one pill to the dispensing position
-- **Materials**: 3D printed disk or laser-cut acrylic
+### Assembly Time: ~20 minutes
 
-### 2. Pill Detection
-- **Method 1**: IR beam-break sensor below dispensing slot
-- **Method 2**: Tilt/vibration sensor to detect pill drop
-- **Method 3**: Weight sensor (load cell) for accurate detection
+1. **Connect Servo** (3 wires)
+   - Red → ESP32 5V
+   - Brown/Black → ESP32 GND
+   - Orange/Yellow → ESP32 GPIO 18
 
-### 3. Hand Detection
-- **Sensor**: IR proximity sensor (5-10cm detection range)
-- **Position**: Mounted below dispensing slot
-- **Function**: Ensures hand is present before dispensing
+2. **Connect Buzzer** (2 wires)
+   - (+) → ESP32 GPIO 19
+   - (-) → ESP32 GND
+
+3. **Optional: Battery Monitoring**
+   - Install voltage divider (2x 10kΩ resistors)
+   - Connect to GPIO 34
+
+4. **Power Up**
+   - USB: Connect micro USB cable
+   - Battery: Connect via TP4056 to VIN/GND
+
+**📖 Detailed Instructions:** [WIRING_SIMPLIFIED.md](WIRING_SIMPLIFIED.md) or [ESP32_SETUP_GUIDE.md](ESP32_SETUP_GUIDE.md)
 
 ## 💾 Software Installation
 
